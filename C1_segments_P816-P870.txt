@@ -1,0 +1,150 @@
+=== P816.S0 ===
+Example (مثال): يلا הـ model ديال تمن الديور ديالك فيه بزاف ديال הـ features (مثلا، مساحة الدار، عدد البيوت، المسافة لأقرب قهوة، إلخ)، يلا حيدتي الـ features لي مامهمينش يقدر يعطيك model مبسط وكيخدم حسن.
+
+=== P817.S0 ===
+Trade-off (مقايضة): ملي كتحيد شي features، تقدر تضيع معلومات قيمة. إذن، خاصك تلقى التوازن المناسب بين تبسيط הـ model والاحتفاظ بـ data لي مفيدة.
+
+=== P819.S0 ===
+3. Regularization (التنظيم / التقنين / Regularization):
+
+=== P820.S0 ===
+الـ Regularization تقنية قوية كتمنع הـ overfitting בإنها كتعاقب (penalizing) القيم الكبيرة ديال הـ parameter، وهادشي عمليا كينقص التأثير ديال شي features بلا ما نتخلاو عليهم فمرة.
+
+=== P821.S0 ===
+الـ Regularization كتشجع الـ learning algorithm باش يلقى حل فين הـ weights (الـ parameters) يكونو صغار. هادشي كيمنع הـ model باش يوافق הـ training data بطريقة مثالية كتر من القياس وفي نفس الوقت كيخليه يقبط الأنماط المهمة.
+
+=== P822.S0 ===
+Example (مثال): فبلاصت ما نحيدو terms ديال polynomial من درجات عالية (مثلا x^{4})، הـ regularization كتنقص من المفعول ديالهم بإنها كتصغر الـ weights ديالهم المقابلة (مثلا w_{4}=0.0001).
+
+=== P823.S0 ===
+كاينين جوج أنواع شائعة ديال الـ regularization:
+
+=== P824.S0 ===
+L2 Regularization (Ridge Regression): هادي كتزيد عقوبة (penalty) متناسبة مع المربع ديال حجم الـ weights (كتصغر الـ weights الكبار).
+
+=== P825.S0 ===
+L1 Regularization (Lasso Regression): هادي كتزيد عقوبة متناسبة مع القيمة المطلقة (absolute value) ديال הـ weights، وهادشي كيشجع עלى הـ sparsity (يعني بعض הـ weights تقدر تولي زيرو بالضبط، وهادشي عمليا كيحيد بعض הـ features).
+
+=== P826.S0 ===
+lab: Overfitting
+
+=== P828.S0 ===
+Cost function with regularization (دالة التكلفة مع الـ Regularization)
+
+=== P829.S0 ===
+فهاد الجزء، غادي نمددو המفهوم ديال الـ regularization بإننا نصاوبو cost function معدلة لي نقدرو نستعملوها فـ learning algorithm باش نطبقو הـ regularization. الهدف هو ننقصو הـ overfitting بفرض عقوبة (penalizing) على القيم الكبيرة ديال הـ parameter.
+
+=== P830.S0 ===
+فمثال فات، ملي لائمنا polynomial من درجة عالية لـ data عطانا overfitting، فين הـ model قبط הـ noise فالـ training data وماقدرش يعمم فـ data جديدة.
+
+=== P831.S0 ===
+يلا قدرتي تخلي הـ parameters المقابلة لـ higher-order terms (مثلا، W_{3}, W_{4}) صغيرة ولا قريبة لـ 0، הـ model غادي يبان كتر بحال دالة quadratic مبسطة، وهادشي غينقص الـ overfitting.
+
+=== P832.S0 ===
+Cost Function with Regularization (دالة التكلفة مع الـ Regularization)
+
+=== P833.S0 ===
+باش تـ regularize הـ model، كتعدل הـ cost function بإنك تزيد واحد הـ penalty term (حد عقوبة) للقيم الكبيرة ديال הـ parameter:
+
+=== P834.S0 ===
+J\left(w\right)=\frac{1}{2m}\sum_{i=1}^{m} {\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)-y^{\left(i\right)}\right)^{2}}+\frac{λ}{2m}\sum_{j=1}^{n} {w_{j}^{2}}
+
+=== P835.S0 ===
+الجزء اللول هو הـ mean squared error cost function الأصلية.
+
+=== P836.S0 ===
+الجزء التاني هو הـ regularization term (الحد ديال الـ regularization): \frac{λ}{2m}\sum_{j=1}^{n} {w_{j}^{2}}، فين:
+
+=== P837.S0 ===
+λ هو הـ regularization parameter لي كتحكم فالقوة ديال الـ regularization.
+
+=== P838.S0 ===
+w_{j} هما الـ parameters (الـ weights) ديال الـ model.
+
+=== P839.S0 ===
+m هو عدد الـ training examples.
+
+=== P840.S0 ===
+Intuition (حدس): الـ regularization term كيعاقب القيم الكبيرة ديال w_{j}، وكيشجع باش قيم הـ parameter تكون أصغر وهادشي كيبسط الـ model. هادشي كيمنع הـ model يقبط הـ noise فالـ training data (يعني الـ overfitting).
+
+=== P841.S0 ===
+Key Points About Regularization (نقاط أساسية على الـ Regularization):
+
+=== P842.S0 ===
+Regularizing All Parameters (نديرو Regularization لڭاع الـ Parameters):
+
+=== P843.S0 ===
+فبلاصت ما نديرو regularization بانتقائية لشي parameters معينة (مثلا W_{3}, W_{4})، غالبا الـ regularization كيتطبق على ڭاع الـ parameters من w_{1} تال w_{n}، من غير الـ bias term b.
+
+=== P844.S0 ===
+هادشي كيشجع الـ learning algorithm يلقى حل فين ڭاع القيم ديال الـ parameters كتبقى صغيرة، وهادشي كيعطينا model مبسط وكيعمم حسن.
+
+=== P845.S0 ===
+Choosing the Regularization Parameter λ (اختيار הـ Regularization Parameter λ):
+
+=== P846.S0 ===
+الـ regularization parameter λ كتحكم فالتوازن (trade-off) بين جوج ديال الأهداف:
+
+=== P847.S0 ===
+تقليل الـ cost function الأصلية لـ minimum (يوافق הـ training data مزيان).
+
+=== P848.S0 ===
+نخليو القيم ديال הـ parameter صغيرة باش ننقصو الـ overfitting.
+
+=== P849.S0 ===
+λ صغيرة كتخلي הـ model يوافق الـ data كتر (خطر הـ overfitting)، بينما λ كبيرة كاتجبر الـ parameters يكونو صغار بزااف (خطر הـ underfitting).
+
+=== P850.S0 ===
+Effect of λ on Model Performance (تأثير λ على أداء الـ Model):
+
+=== P851.S0 ===
+يلا كانت λ=0: הـ regularization term ماغادي يدير تا مفعول، والـ model كيوافق الـ training data أقرب ما يمكن، وغالبا كيدي للـ overfitting.
+
+=== P853.S0 ===
+يلا كانت λ كبيرة بزاف: הـ model غادي يتزير بزااف (overly constrained)، بالقيم ديال הـ parameter قريبة لـ 0، وهادشي كيعطي underfitting (الـ model كيكون بسيط كتر من القياس وماكيقبطش الأنماط المهمة فالـ data).
+
+=== P854.S0 ===
+Choosing the right λ (اختيار λ المناسبة): الهدف هو تلقى توازن فين λ ماتكونش صغيرة بزااف (باش نتفاداو الـ overfitting) وماتكونش كبيرة بزااف (باش نتفاداو الـ underfitting).
+
+=== P855.S0 ===
+Example: Housing Price Prediction with Regularization (مثال: توقع أثمنة الديور مع الـ Regularization)
+
+=== P856.S0 ===
+نقولو راك كتستعمل linear regression باش تتوقع أثمنة الديور بناءً على multiple features (مثلا الحجم، عدد البيوت).
+
+=== P857.S0 ===
+بلا regularization، الـ model يقدر يدير overfitting بإنو يعطي weights كبيرة لبعض הـ features، وهادشي كيعطينا دالة معقدة بزااف.
+
+=== P858.S0 ===
+بتطبيق הـ regularization، الـ model كيتشجع باش يخلي הـ weights صغار، وهادشي كيعطينا دالة توقع سلسة (smoother) وقابلة للتعميم كتر.
+
+=== P860.S0 ===
+Regularized Linear Regression (الانحدار الخطي المقنن / Regularized)
+
+=== P862.S0 ===
+Gradient Descent for Regularized Linear Regression (الـ Gradient Descent للـ Regularized Linear Regression)
+
+=== P863.S0 ===
+قبل، استعملنا הـ gradient descent باش نديرو minimize للـ cost function الأصلية بلا regularization. التحديثات ديال الـ parameters w_{j} و b كانت مبنية على المشتقات ديال הـ cost function بالنسبة لهاد الـ parameters. دابا، مع הـ regularization، التحديثات كيبقاو متشابهين، من غير المشتقة بالنسبة لـ w_{j}.
+
+=== P864.S0 ===
+الـ gradient descent algorithm المحدث مع הـ regularization كيبان بحال هكا:
+
+=== P865.S0 ===
+بالنسبة لـ w_{j} (من j=1 تال n):
+
+=== P866.S0 ===
+w_{j}≝  w_{j}-α\left(\frac{1}{m}\sum_{i=1}^{m} {\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)-y^{\left(i\right)}\right)}x_{j}^{\left(i\right)}+\frac{λ}{m}w_{j}\right)
+
+=== P867.S0 ===
+هادا هو الـ regularized gradient update للـ parameters w_{j}. الجزء الزايد \frac{λ}{m}w_{j} جاي من הـ regularization term فالـ cost function، لي كيصغر w_{j}.
+
+=== P868.S0 ===
+بالنسبة لـ b:
+
+=== P869.S0 ===
+b≝b-α\left(\frac{1}{m}\sum_{i=1}^{m} {\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)-y^{\left(i\right)}\right)}\right)
+
+=== P870.S0 ===
+التحديث ديال b كيبقى هو هو حيت ماديرناش regularization لـ b.
+

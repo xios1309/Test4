@@ -1,0 +1,150 @@
+=== P442.S0 ===
+الخوارزمية ديال gradient descent كتحدث الـ parameters w و b باش دير minimize للـ cost function. قواعد التحديث هما:
+
+=== P446.S0 ===
+فين α هي الـ learning rate، والمشتقات الجزئية (gradients) لـ w و b كنحسبوهم هاكا:
+
+=== P447.S0 ===
+بالنسبة لـ w_{j}:
+
+=== P449.S0 ===
+بالنسبة لـ b:
+
+=== P452.S0 ===
+Normal Equation Method (Quick Aside) (طريقة المعادلة العادية / ملاحظة سريعة)
+
+=== P453.S0 ===
+الـ normal equation كتعطينا حل مباشر (closed-form solution) للـ linear regression بلا ما نحتاجو للـ gradient descent:
+
+=== P455.S0 ===
+ولكن، هاد الطريقة عملية غير فـ datasets لي صغار حيت حساب المعكوس (inverse) ديال X^{T}X كيكون مكلف حسابيا ملي n كتكون كبيرة، داكشي علاش gradient descent هو الطريقة المفضلة فأغلب تطبيقات الـ machine learning.
+
+=== P458.S0 ===
+C1_W2_Lab02_Multiple_Variable
+
+=== P461.S0 ===
+Feature Scaling - Methods for Scaling Features (توسيع الميزات - طرق لتوسيع الميزات / Feature Scaling)
+
+=== P462.S0 ===
+فالـ gradient descent، المجال ديال القيم (range of values) لي كياخدو كل feature يقدر يأتر بزاف على شحال بالزربة الـ algorithm كيوصل للحل (converges). واحد التقنية كتسمى feature scaling (تغيير حجم الميزات) كتعاون تسرع الـ gradient descent، خصوصا ملي كنخدمو بـ features عندهم مجالات (ranges) ديال القيم مختلفة بزااف.
+
+=== P463.S0 ===
+Example: Predicting House Prices (مثال: توقع أثمنة الديور)
+
+=== P464.S0 ===
+نعتبرو شي model كيتوقع أثمنة الديور بجوج ديال الـ features:
+
+=== P465.S0 ===
+x_{1}: مساحة الدار (كتتراوح بين 300 و 2000 قدم مربع)
+
+=== P466.S0 ===
+x_{2}: عدد البيوت (كيتراوح بين 0 و 5)
+
+=== P467.S0 ===
+فهاد السيناريو، x_{1} عندو مجال قيم (range) كبر بزااف من x_{2}. هاد الفرق كيخلي الـ parameters w_{1} (ديال المساحة) و w_{2} (ديال البيوت) يتصرفو بطريقة مختلفة بزااف. مثلا، يلا كانت w_{1}=50 و w_{2}=0.1، التوقع غيكون بعيد بزااف، في حين ملي كتكون w_{1}=0.1 و w_{2}=50، التوقع كيكون دقيق.
+
+=== P468.S0 ===
+Impact on Gradient Descent (التأثير على الـ Gradient Descent)
+
+=== P469.S0 ===
+ملي الـ features كيكون عندهم مقاييس (scales) مختلفة بزااف، الـ contour plot ديال الـ cost function كيشكل أشكال بيضاوية مجبدة (elongated ellipses). هادشي كيخلي الـ gradient descent "ينقز" (bounce) بشكل عشوائي وبلا فعالية قبل ما يوصل لـ minimum، خصوصا ملي feature وحدة كتطغى (dominates) فالحجم على لخرين.
+
+=== P470.S0 ===
+Solution: Feature Scaling (الحل: Feature Scaling)
+
+=== P471.S0 ===
+إلى درنا scaling للـ features باش يوليو كاملين عندهم مجالات متقاربة (مثلا بين 0 و 1)، الـ contour plot كيولي دائري كتر، والـ gradient descent كيقدر ياخد مسار مباشر كتر نحو الـ global minimum. هادشي كيسرع الوصول للحل (convergence) بزاااف.
+
+=== P472.S0 ===
+Methods for Scaling Features (طرق باش نديرو Scaling للـ Features)
+
+=== P473.S0 ===
+الـ Feature scaling تقنية كنستعملوها باش نقادو (normalize) المجال ديال الـ features، خصوصا ملي features مختلفة كياخدو قيم متباعدة بزااف. هادشي مهم بزااف فالـ gradient descent باش نضمنو بلي الـ algorithm يوصل للحل أسرع وبفعالية كتر.
+
+=== P474.S0 ===
+Simple Scaling by Max Value (الـ Scaling البسيط بالقيمة القصوى)
+
+=== P475.S0 ===
+خود كل feature وقسمو على القيمة القصوى ديالو (max value).
+
+=== P476.S0 ===
+Example (مثال):
+
+=== P477.S0 ===
+يلا كانت 300≤x_{1}≤2000، قسم كل قيمة ديال x_{1} على 2000. هادشي كيـ scale x_{1} بين 0.15 و 1. وبنفس الطريقة، بالنسبة لـ 0≤x_{2}≤ 5، قسم على القيمة القصوى 5، باش تـ scale بين 0 و 1.
+
+=== P478.S0 ===
+من بعد الـ scaling، الـ features كيوليو قابلين للمقارنة فالمجال ديالهم، وهادشي كيعطينا gradient descent أسرع.
+
+=== P479.S0 ===
+Mean Normalization (تسوية المتوسط)
+
+=== P480.S0 ===
+نقص القيمة المتوسطة (mean value) ديال الـ feature ومن بعد قسم على المجال (max - min).
+
+=== P481.S0 ===
+Formula (القاعدة):
+
+=== P483.S0 ===
+فين μ_{1} هو المتوسط ديال x_{1}، و max و min هما القيم القصوى والدنيا ديالو.
+
+=== P484.S0 ===
+Example (مثال): يلا كان x_{1} كيتراوح بين 300 و 2000 بمتوسط (mean) ديال 600، نقص 600 من كل قيمة ديال x_{1}، ومن بعد قسم على (2000 - 300). هادشي كيخلي القيم ممركزة (centered) على 0، وكتتراوح بين تقريبا -0.18 و 0.82.
+
+=== P486.S0 ===
+Z-Score Normalization (تسوية الـ Z-Score)
+
+=== P487.S0 ===
+كيدير standardization (توحيد المعايير) للـ feature بإنو كينقص المتوسط وكيقسم على الانحراف المعياري (standard deviation).
+
+=== P488.S0 ===
+Formula (القاعدة):
+
+=== P490.S0 ===
+فين σ_{1} هو الـ standard deviation (الانحراف المعياري) ديال x_{1}.
+
+=== P491.S0 ===
+Example (مثال): يلا كان x_{1} عندو متوسط ديال 600 وانحراف معياري ديال 450، الـ x_{1} لي تدار ليه Z-score normalization غادي يتراوح بين -0.67 و 3.1.
+
+=== P492.S0 ===
+هاد التقنية مفيدة ملي الـ features كيتبعو توزيع طبيعي (normal distribution)، ولكن ماشي شرط أساسي فالـ machine learning.
+
+=== P494.S0 ===
+Practical Considerations (اعتبارات عملية)
+
+=== P495.S0 ===
+حاول تـ scale الـ features لشي مجال تقريبا بين -1 و +1. ولكن، اختلافات صغيرة بحال -3 لـ 3، ولا -0.3 لـ 0.3، مقبولة.
+
+=== P497.S0 ===
+يلا كان المجال ديال شي feature كبير بزااف (مثلا من -100 لـ +100 / من 98 لـ 105) ولا صغير بزااف (مثلا -0.001 لـ 0.001)، הـ feature scaling كيولي ضروري باش نضمنو بلي الـ algorithm مايتصرفش بطريقة عشوائية (erratically).
+
+=== P499.S0 ===
+واخا بعض الـ features لي المجال ديالهم بين 0 و 3 ولا -2 و 0.5 يقدروا مايحتاجوش scaling، عموما فكرة مزيانة دير feature scaling حيت نادرا فاش كيدير شي ضرر وغالبا كيسرع الوصول للحل (convergence) فالـ gradient descent.
+
+=== P504.S0 ===
+Checking Gradient Descent for Convergence (التحقق من تقارب الـ Gradient Descent)
+
+=== P505.S0 ===
+وحدة من أحسن الطرق باش تتبع واش الـ gradient descent غادي لجهة الـ minimum (converging) هي ترسم الـ cost function J\left(w,b\right) على حساب التكرارات (iterations) ديال الـ algorithm. هاد المبيان، لي كيتسمى learning curve (منحنى التعلم)، عندو الخصائص التالية:
+
+=== P506.S0 ===
+المحور الأفقي: عدد التكرارات (iterations) ديال הـ gradient descent.
+
+=== P507.S0 ===
+المحور العمودي: القيمة ديال الـ cost function J\left(w,b\right).
+
+=== P509.S0 ===
+كل نقطة فالمنحنى كتمثل القيمة ديال الـ cost function مورا واحد العدد محدد ديال التحديثات للـ parameters w و b. مثاليا، الـ cost خاصها تنقص مع كل تكرار ديال الـ gradient descent.
+
+=== P510.S0 ===
+What to Look for in a Learning Curve (شنو خاص تقلب عليه فالـ Learning Curve):
+
+=== P511.S0 ===
+Continuous Decrease in Cost (نقصان مستمر فالتكلفة):
+
+=== P512.S0 ===
+يلا كان الـ gradient descent خدام مزيان، القيمة ديال الـ cost function خاصها تهبط مورا كل iteration.
+
+=== P513.S0 ===
+يلا لاحظتي زيادة فالـ cost function فشي تكرار، هادشي غالبا كيعني بلي الـ learning rate α كبيرة كتر من القياس ولا كاين شي bug (مشكل/عطب) فالتطبيق (implementation).
+

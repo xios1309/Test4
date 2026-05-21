@@ -1,0 +1,150 @@
+=== P750.S0 ===
+lab: Cost function for logistic regression (مختبر: دالة التكلفة للانحدار اللوجستي)
+
+=== P752.S0 ===
+Gradient descent for logistic regression (الانحدار التدريجي للانحدار اللوجستي)
+
+=== P753.S0 ===
+الهدف هو نديرو minimize للـ cost function J\left(w,b\right) بضبط الـ parameters w (الأوزان) و b (الانحياز) باستعمال الـ gradient descent. بمجرد مالقى الـ parameters المثالية (optimal)، הـ model كيقدر يدير predictions، بحال تقدير الاحتمال بلي واحد الـ label y هو 1 (مثلا مريض عندو مرض بناءً على features معينة).
+
+=== P754.S0 ===
+الـ Gradient descent هو optimization algorithm لي كيتستعمل باش نقللو הـ cost function. الفكرة هي نحدثو הـ parameters بشكل متكرر بإننا ناخدو خطوات صغيرة فالاتجاه المعاكس ديال الـ gradient (الميل السالب / negative gradient) ديال الـ cost function.
+
+=== P755.S0 ===
+قاعدة التحديث العامة للـ gradient descent هي:
+
+=== P758.S0 ===
+فين:
+
+=== P759.S0 ===
+α هي הـ learning rate.
+
+=== P760.S0 ===
+\frac{∂J}{∂w_{j}} هي المشتقة ديال הـ cost function بالنسبة للـ parameter w_{j}.
+
+=== P761.S0 ===
+\frac{∂J}{∂b} هي المشتقة ديال הـ cost function بالنسبة لـ b.
+
+=== P763.S0 ===
+Derivatives for Logistic Regression (المشتقات للـ Logistic Regression):
+
+=== P764.S0 ===
+المشتقات ديال הـ cost function J\left(w,b\right) بالنسبة لـ w_{j} و b هما:
+
+=== P765.S0 ===
+بالنسبة لـ w_{j}:
+
+=== P767.S0 ===
+بالنسبة لـ b:
+
+=== P769.S0 ===
+هنا، f\left(x^{\left(i\right)}\right) هي הـ sigmoid function مطبقة على التركيبة الخطية ديال הـ features:
+
+=== P771.S0 ===
+هادشي لي كيفرق הـ logistic regression على الـ linear regression. واخا قواعد التحديث ديال الـ gradient descent كيبانو بحال بحال للـ algorithms بجوج، الدالة f\left(x\right) مختلفة (sigmoid فالـ logistic regression، و linear فالـ linear regression).
+
+=== P773.S0 ===
+Similar Concepts: Gradient Descent Monitoring, Vectorized Implementation, and Feature Scaling for Logistic Regression (مفاهيم مشابهة: مراقبة الـ Gradient Descent، التطبيق الموجه، و Feature Scaling فالـ Logistic Regression)
+
+=== P774.S0 ===
+1. Monitor Gradient Descent (Learning Curve) (مراقبة الـ Gradient Descent):
+
+=== P775.S0 ===
+فبجوج الـ linear regression والـ logistic regression، الـ gradient descent عملية متكررة (iterative process)، ومهم بزااف تراقب التقدم ديالو باش تأكد بلي غادي لجهة הـ minimum ديال הـ cost function.
+
+=== P776.S0 ===
+المراقبة كتعاون تأكد بلي הـ model ماواحلش فشي local minimum ولا كيتذبذب (oscillating) بلا ما يوصل للحل.
+
+=== P778.S0 ===
+2. Vectorized Implementation (التطبيق الموجه / Vectorized):
+
+=== P779.S0 ===
+بجوج הـ linear regression والـ logistic regression كيستافدو من הـ vectorized implementations، حيت بجوج كيحتاجو يحسبو הـ gradients باش يحدثو الـ parameters.
+
+=== P781.S0 ===
+3. Feature Scaling (تغيير حجم الميزات):
+
+=== P782.S0 ===
+فبجوج הـ linear regression والـ logistic regression، تطبيق الـ normalization ولا standardization (نـ scale الـ features لشي مجال موحد، بحال [-1, 1] ولا standardizing لمتوسط 0 وانحراف معياري 1) كيمنع הـ gradient descent باش يميل (biased) للـ features لي عندهم قيم كبيرة، وكيعاون הـ gradient descent يوصل للحل أسرع.
+
+=== P784.S0 ===
+lab: Gradient descent for logistic regression
+
+=== P785.S0 ===
+lab: Logistic regression with scikit-learn
+
+=== P787.S0 ===
+The Problem of Overfitting (مشكلة הـ Overfitting / التجاوز)
+
+=== P789.S0 ===
+Overfitting (الفرط في التخصيص / التجاوز):
+
+=== P790.S0 ===
+الـ Overfitting كيوقع ملي הـ model كيوافق הـ training data بواحد الشكل مقرب كتر من القياس (too closely)، وكيقبط ماشي غير الأنماط الأساسية الحقيقية ولكن حتى الضجيج (noise) ولا التقلبات العشوائية فالـ data. هادشي كيعطينا model خدام مزيان فالـ training set ولكن خايب فـ data جديدة لي عمرو شافها (unseen data) حيت ماكيقدرش يعمم (generalize).
+
+=== P791.S0 ===
+Example (مثال): نلائمو polynomial من الدرجة الرابعة باش نتوقعو أثمنة الديور فين הـ model كيتبع كل data point بالضبط، وكيخلق منحنى معوج (wiggly curve) ماكيعكسش السلوك فالعالم الحقيقي. هادشي كيعطينا high variance (تباين عالي)، يعني تغييرات صغيرة فالـ dataset تقدر تعطينا models مختلفة بزااف.
+
+=== P792.S0 ===
+High variance (تباين عالي): ملي كيكون הـ model حساس بزااف للتغييرات فالـ training data، وهادشي كيخلي الأداء ديالو مامضمونش (unpredictable) فـ data جديدة.
+
+=== P793.S0 ===
+Underfitting (النقص في التخصيص):
+
+=== P794.S0 ===
+الـ Underfitting كيوقع ملي הـ model كيكون بسيط كتر من القياس باش يقبط الأنماط الأساسية (underlying patterns) فالـ data. كيعطينا أداء خايب لا فالـ training set لا فـ data جديدة حيت ماقدرش يتعلم مزيان.
+
+=== P795.S0 ===
+Example (مثال): نلائمو خط مستقيم مع data باين بلي كتتبع نمط معقد كتر، بحال أثمنة الديور لي كتزاد ومن بعد كتسطح. הـ model ماكيقبطش العلاقة الحقيقية بين مساحة الدار والتمن، وهادشي كيعطينا high bias (انحياز عالي).
+
+=== P796.S0 ===
+High bias (انحياز عالي): ملي كيكون הـ model عندو افتراضات تبسيطية كتر من القياس على الـ data، وهادشي كيخليه يزڭل أنماط مهمة.
+
+=== P797.S0 ===
+Just Right (Optimal Model) (النموذج المثالي):
+
+=== P798.S0 ===
+الـ model المثالي كيلقى التوازن بين הـ underfitting والـ overfitting. كيقبط الأنماط الحقيقية الأساسية فالـ data بلا ما يتأتر بالضجيج (noise) ولا التفاصيل لي مامهمةش.
+
+=== P799.S0 ===
+Example (مثال): نستعملو quadratic model לי كيوافق הـ training data مزيان وكيعمم فـ data جديدة. هاد الـ model عندو تعقيد معقول وكيتفادى الـ high bias و الـ high variance.
+
+=== P800.S0 ===
+Overfitting and Underfitting in Classification (الـ Overfitting والـ Underfitting فالتصنيف):
+
+=== P801.S0 ===
+هاد المفاهيم كتنطابق حتى فمهام التصنيف. مثلا، فتصنيف الأورام واش خبيثة ولا حميدة باستعمال features بحال حجم الورم والعمر، شي logistic regression model يقدر يعطي linear decision boundary (حدود قرار خطية) لي كدير underfitting للـ data (high bias). وبالمقابل، شي polynomial model معقد بزااف يقدر يدير overfitting ويدير boundary مموجة (wavy) ومعقدة لي كتصنف הـ training data بشكل مثالي ولكن ماكتقدرش تعمم (high variance).
+
+=== P802.S0 ===
+الهدف فالـ machine learning هو تلقى model ماكيديرش overfitting وماكيديرش underfitting—واحد הـ model كيعمم مزيان فـ data جديدة ועمرها تشافت. هاد التوازن أساسي باش نصاوبو models قوية لي كتقدر دير predictions دقيقة.
+
+=== P804.S0 ===
+Addressing Overfitting (معالجة הـ Overfitting)
+
+=== P805.S0 ===
+ملي הـ model ديالك كيعاني من الـ overfitting (high variance)، كيعني بلي كيوافق הـ training data كتر من القياس وماكيعممش مزيان فـ data جديدة. ها تلاتة ديال الاستراتيجيات باش تعالج الـ overfitting:
+
+=== P806.S0 ===
+1. Collect More Training Data (جمع المزيد من بيانات التدريب):
+
+=== P807.S0 ===
+الزيادة فالحجم ديال الـ training dataset كتقدر تعاون הـ model ديالك يتعلم أنماط عامة كتر، وهادشي كينقص من הـ overfitting.
+
+=== P808.S0 ===
+فالـ datasets الكبار، حتى הـ models المعقدة لي فيها بزاف ديال الـ features تقدر تخدم مزيان حيت الـ data الزايدة كتعاون הـ model يتفادى الـ overfitting حيت كتعطيه أمثلة كتر يتعلم منها.
+
+=== P810.S0 ===
+Example (مثال): يلا كنتي كتتوقع أثمنة الديور وقدرتي تجمع data كتر على مساحات الديور وأثمنتها، הـ model ديالك غالبا غادي يتحسن وغادي يتفادى يتأتر بالـ outliers (النقاط الشاذة) ولا الضجيج لي فالـ dataset الصغيرة.
+
+=== P811.S0 ===
+Challenge (تحدي): بعض المرات، تزيد data جديدة كيكون ماممكنش (not feasible)، بحال ملي كيكون غير عدد محدود ديال الديور لي تباعو فشي بلاصة معينة.
+
+=== P813.S0 ===
+2. Feature Selection (اختيار الميزات):
+
+=== P814.S0 ===
+الـ Feature selection كيعني نقصو العدد ديال הـ features لي كنستعملوهم فالـ model ديالك. باستعمال غير الـ features المهمة بزااف، كتقدر تنقص من הـ overfitting.
+
+=== P815.S0 ===
+الـ Overfitting كيوقع ملي הـ model كيحاول يوافق أنماط فعدد كبير ديال הـ features، وحتى دوك لي مامهمينش.
+

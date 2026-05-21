@@ -1,0 +1,68 @@
+69. [68] Here:
+70. [69] ( w ) (the weight) is the slope of the line.
+71. [70] ( b ) (the bias) is the intercept, or where the line crosses the y-axis.
+72. [71] These two variables, ( w ) and ( b ), are the parameters of the model, and they determine how the line looks on a graph. The goal of linear regression is to find the best values for ( w ) and ( b ) that result in a line fitting the data well.
+73. [72] 2. Understanding the Role of ( w ) and ( b ):
+74. [73] ( w ) (the slope): Changing the value of ( w ) alters the steepness of the line. A higher ( w ) results in a steeper slope, while a smaller ( w ) makes the line flatter.
+75. [74] ( b ) (the intercept): This shifts the line up or down. Changing ( b ) moves the line without affecting its slope.
+76. [75] For instance: P37
+77. [76] If ( w = 0 ) and ( b = 1.5 ), the line is horizontal at ( y = 1.5 ).
+78. [77] If ( w = 0.5 ) and ( b = 0 ), the line goes through the origin with a slope of 0.5.
+79. [78] 3. Measuring the Error:
+80. [79] To figure out how well a line fits the training data, we need to measure the error. For any training example  \left(x^{\left(i\right)},y^{\left(i\right)}\right), the model makes a prediction ( \widehat{y^{\left(i\right)}} ), which is calculated by:
+81. [80] \widehat{y^{i}}=f_{w,b}\left(x^{\left(i\right)}\right)
+82. [81] The error for a single example is the difference between the predicted value ( \widehat{y^{\left(i\right)}} ) and the actual value ( y^{\left(i\right)} ), given by:
+83. [82] Error=\widehat{y^{\left(i\right)}}-y^{\left(i\right)}
+84. [83] 4. Constructing the Cost Function:
+85. [84] To evaluate the performance of the model across all training examples, we sum the squared errors for each example. The squared error ensures that both over-predictions and under-predictions contribute positively to the total error.
+86. [85] The cost function ( J(w, b) ), also known as the squared error cost function, is defined as:
+87. [86] J\left(w,b\right)=\frac{1}{2m}\sum_{i=1}^{m} {\left(\widehat{y^{\left(i\right)}}-y^{\left(i\right)}\right)^{2} }=  \frac{1}{2m}\sum_{i=1}^{m} {\left(f_{w,b}\left(x^{\left(i\right)}\right)-y^{\left(i\right)}\right)^{2} }
+88. [87] Where:
+89. [88] ( m ) is the number of training examples.
+90. [89] ( \widehat{y^{\left(i\right)}} ) is the predicted value for the i-th example.
+91. [90] ( y^{\left(i\right)} ) is the true value for the i-th example.
+92. [91] When the cost is relatively small, closer to zero, it means the model fits the data better compared to other choices for w and b.
+93. [92] The factor of  \frac{1}{2}  is included for mathematical convenience, as it simplifies the derivatives in optimization algorithms.
+94. [93] 5. Interpretation of the Cost Function:
+95. [94] When ( J(w, b) ) is large: The predictions are from the true values, meaning the model is performing poorly.
+96. [95] When ( J(w, b) ) is small: The predictions are close to the actual values, indicating a good fit.
+97. [96] 6. The Goal of Linear Regression:
+98. [97] The objective is to find the values of ( w ) and ( b ) that minimize the cost function ( J(w, b) ). By minimizing the cost, we ensure that the model's predictions are as close as possible to the actual data points, resulting in the best-fitting line.
+99. [98] Understanding the Cost Function in Linear Regression P40
+100. [99] In this section, we explore the cost function in linear regression and how it helps in finding the best parameters for the model.
+101. [100] The goal is to choose values for ( w ) and ( b ) that allow the line to fit the training data well. To measure this fit, we use a cost function denoted by ( J\left(w,b\right) ), which calculates the difference between the model's predictions ( \widehat{y} ) (or ( f\left(x\right) )) and the actual true values ( y ).
+102. [101] Simplifying the Model
+103. [102] To make it easier to understand, let's simplify the model by setting ( b = 0 ). Thus, the function becomes:
+104. [103] f_{w}\left(x\right)=w⋅x
+105. [104] Now, there's only one parameter to adjust, ( w ), and the cost function ( J(w) ) reflects how well a particular value of ( w ) fits the training data.
+106. [105] Visualizing the Cost Function
+107. [106] To build intuition, consider how different values of ( w ) affect both the model and the cost function. Let's explore three examples:
+108. [107] Training Set: Suppose we have three data points: ( (1, 1) ), ( (2, 2) ), and ( (3, 3) ).
+109. [108] Choosing ( w = 1 ):
+110. [109] The function ( f_{w}\left(x\right)) becomes a line with a slope of 1, perfectly passing through all the points.
+111. [110] The predicted values match the actual values, so the cost function ( J(1) = 0 ) (no error).
+112. [111] Choosing ( w = 0.5 ):
+113. [112] The function f_{w}\left(x\right) now has a slope of 0.5, resulting in some error between the predicted and actual values.
+114. [113] The squared errors for each point are calculated and summed, giving a cost (J\left(0.5\right)≈0.58 ).
+115. [114] Choosing ( w = 0 ):
+116. [115] The function becomes a flat line, ( f_{w}\left(x\right)=0 ), leading to larger prediction errors.
+117. [116] The cost  J\left(0\right)≈2.33 , which is much higher than when ( w = 1 ).
+118. [117] Plotting the Cost Function
+119. [118] For each value of ( w ), the corresponding cost ( J(w) ) is computed. If we plot these points, the resulting cost function typically forms a U-shaped curve. The goal of linear regression is to find the value of ( w ) that minimizes ( J(w) ), providing the best fit for the data.
+120. [119] Minimizing the Cost Function
+121. [120] In this example, ( w = 1 ) gives the lowest possible cost, ( J(w) = 0 ), which means it is the optimal parameter for the data. The process of minimizing the cost function allows the model to learn the best parameters for making accurate predictions.
+122. [121] Moving Forward
+123. [122] In more complex cases where both ( w ) and ( b ) are used, the objective remains the same: to minimize ( J(w, b) ). Future lessons will cover how to visualize the cost function in 3D, which will help in understanding how changes in both ( w ) and ( b ) impact the model.
+124. [123] Visualizing the Cost Function in Linear Regression
+125. [124] P45
+126. [125] In the previous section, we explored a simple visualization of the cost function (J(w)) or (J(w, b)). Now, let's dive deeper into richer visualizations to help you develop a stronger intuition about the cost function's behavior.
+127. [126] Recap of Key Concepts
+128. [127] We’ve already introduced the model and its parameters, (w) and (b), as well as the cost function, (J(w, b)). The goal of linear regression is to minimize this cost function over the parameters (w) and (b). In our last visualization, we simplified things by setting (b = 0), allowing us to focus solely on the parameter (w).
+129. [128] Revisiting the Model P47
+130. [129] Now, let's return to the original model with both parameters, (w) and (b). As before, we want to gain a visual understanding of the model function, (f(x)), and its relationship to the cost function (J(w, b)).
+131. [130] Here's a training set of house sizes and prices. For example, we can select a possible function (f(x)) with (w = 0.06) and (b = 50), giving us the function: [ f\left(x\right)=0.06x+50 ] This particular model consistently underestimates housing prices, making it a poor fit for the data.
+132. [131] The Shape of the Cost Function
+133. [132] With these values for (w) and (b), let's examine the cost function (J(w, b)). Previously, when we considered only (w), the cost function formed a U-shaped curve, reminiscent of a soup bowl. Now, with two parameters, (w) and (b), the plot becomes more complex, though it retains a similar bowl shape—this time in three dimensions.
+134. [133] The 3D plot of the cost function (J(w, b)) resembles a stretched-out soup bowl, a curved dinner plate, or perhaps even a hammock. As you vary (w) and (b), you obtain different values for the cost function. Each point on this surface represents a specific pair of (w) and (b), with the height above the surface corresponding to the value of (J(w, b)).
+135. [134] Introducing Contour Plots
+136. [135] To better visualize this, we can use a contour plot, which provides a 2D representation of the 3D cost function. Contour plots are similar to topographical maps, where each contour represents points of equal height.

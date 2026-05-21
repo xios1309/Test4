@@ -1,0 +1,120 @@
+=== P871.S0 ===
+الـ regularization term كيصغر הـ weights w_{j}، وكيمنعهم يكبرو بزااف، لي يقدر يدي لـ overfitting. ها واحد التفصيل كتر على كيفاش هادشي خدام:
+
+=== P872.S0 ===
+الـ gradient descent update الجديد لـ w_{j} كيتضمن جزء إضافي: -α·\frac{λ}{m}w_{j}.
+
+=== P873.S0 ===
+ملي كتكون α (الـ learning rate) و λ (الـ regularization parameter) صغار، هاد الجزء كينقص w_{j} غير بشوية فكل خطوة، وكيشجع weights صغار بلا ما يبدل التحديث بشكل كبير بزااف.
+
+=== P874.S0 ===
+النتيجة هي أنه فكل تكرار (iteration)، الـ weights كيصغارو شوية (slightly shrunk)، وهادشي كيعاون ينقص הـ overfitting.
+
+=== P875.S0 ===
+نقدرو نكتبو قاعدة التحديث ديال w_{j} بطريقة أخرى باش نبينو هاد التأثير ديال التصغير (shrinking effect) بشكل أوضح:
+
+=== P877.S0 ===
+هنا، الجزء \left(1-α\frac{λ}{m}\right) هو واحد الرقم صغر شوية من 1، وهادشي كيعني بلي w_{j} كتضرب فهاد القيمة فكل تكرار، وهادشي كيأدي لتصغير تدريجي (gradual shrinking) ديال w_{j}.
+
+=== P878.S0 ===
+Example (مثال):
+
+=== P879.S0 ===
+باش نشوفو هاد التأثير عمليا، نقولو بلي:
+
+=== P880.S0 ===
+α=0.01 (learning rate)،
+
+=== P881.S0 ===
+λ=1 (regularization parameter)،
+
+=== P882.S0 ===
+m=50 (عدد الـ training examples).
+
+=== P883.S0 ===
+الجزء ديال التصغير (shrinking term) هو:
+
+=== P885.S0 ===
+هادشي كيعني بلي، فكل تكرار، w_{j} كتضرب فـ 0.9998، وكتنقص القيمة ديالها غير بشوية.
+
+=== P886.S0 ===
+بتطبيق هاد الاستراتيجية ديال الـ regularization، كننقصو الخطر ديال הـ overfitting، خصوصا ملي كنتعاملو مع ...
+
+=== P888.S0 ===
+Regularized Logistic Regression (الانحدار اللوجستي المقنن / Regularized)
+
+=== P889.S0 ===
+غادي نشوفو كيفاش نطبقو הـ regularization على الـ logistic regression باستعمال الـ gradient descent. הـ regularized gradient update للـ logistic regression كيتشابه بزااف مع ديال הـ regularized linear regression، مع بعض الاختلافات المهمة بسبب הـ logistic function (الدالة اللوجستية).
+
+=== P890.S0 ===
+Motivation for Regularization in Logistic Regression (الدافع للـ Regularization فالـ Logistic Regression)
+
+=== P891.S0 ===
+الـ Logistic regression يقدر يدير overfitting ملي كيتدرب فـ models فيهم بزاف ديال הـ features، بحال high-order polynomial features.
+
+=== P892.S0 ===
+الـ Overfitting كيقدر يعطينا decision boundaries (حدود قرار) معقدة كتر من القياس، لي ماكتعممش مزيان فـ data جديدة.
+
+=== P893.S0 ===
+باش ننقصو הـ overfitting، كنزيدو الـ regularization، لي كتعاقب (penalizes) القيم الكبيرة ديال الـ parameter w_{j}.
+
+=== P897.S0 ===
+Regularized Cost Function for Logistic Regression (دالة التكلفة المقننة للـ Logistic Regression)
+
+=== P898.S0 ===
+الـ cost function الأصلية ديال الـ logistic regression (بلا regularization) هي:
+
+=== P900.S0 ===
+فين: f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right) هي הـ sigmoid function مطبقة على z=w·x+b.
+
+=== P901.S0 ===
+باش نزيدو הـ regularization، كنعدلو الـ cost function بإننا كنزيدو penalty term للـ weights w_{1},w_{2},…,w_{n} (ولكن ماشي b):
+
+=== P903.S0 ===
+هنا:
+
+=== P904.S0 ===
+λ هي הـ regularization parameter لي كتحكم فالقوة ديال הـ penalty.
+
+=== P905.S0 ===
+الجزء \frac{λ}{2m}\sum_{j=1}^{n} {w_{j}^{2}} كيعاقب الـ weights الكبار، וكيشجع قيم w_{j} تكون أصغر وهادشي كينقص הـ overfitting.
+
+=== P907.S0 ===
+Gradient Descent for Regularized Logistic Regression (الـ Gradient Descent للـ Regularized Logistic Regression)
+
+=== P908.S0 ===
+باش نديرو minimize لهاد הـ regularized cost function، كنستعملو הـ gradient descent. قواعد التحديث ديال הـ parameters w_{j} و b كنستنتجوهم بنفس الطريقة لي درنا للـ linear regression، ولكن مع جزء زايد ديال הـ regularization لـ w_{j}.
+
+=== P909.S0 ===
+بالنسبة لـ w_{j} (من j=1 تال n):
+
+=== P910.S0 ===
+w_{j}≝w_{j}-α\left(\frac{1}{m}\sum_{i=1}^{m} {\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)-y^{\left(i\right)}\right)}x_{j}^{\left(i\right)}+\frac{λ}{m}w_{j}\right)
+
+=== P911.S0 ===
+الجزء \frac{λ}{m}w_{j} جاي من הـ regularization penalty.
+
+=== P912.S0 ===
+هاد الجزء الإضافي كيصغر הـ weights w_{j}، وكيشجع باش نمنعو הـ overfitting.
+
+=== P913.S0 ===
+بالنسبة لـ b:
+
+=== P914.S0 ===
+b≝b-α\left(\frac{1}{m}\sum_{i=1}^{m} {\left(h_{w}\left(x^{\left(i\right)}\right)-y^{\left(i\right)}\right)}\right)
+
+=== P915.S0 ===
+التحديث ديال b ماكيتبدلش مع الـ regularization، حيت ماكنعاقبوش b.
+
+=== P916.S0 ===
+الـ regularization term كيعاقب הـ model يلا הـ weights w_{j} كبرو بزااف، وهادشي كيتحكم فالتعقيد ديال الـ model.
+
+=== P917.S0 ===
+الـ Regularization كتشجع الـ model يتبسط بتصغير הـ weights، وهادشي كيعاونو يعمم حسن فـ data جديدة (unseen data).
+
+=== P919.S0 ===
+lab: Regularization (مختبر: الـ Regularization / التنظيم)
+
+=== P921.S0 ===
+Programming Assignment: Week 3 practice lab: logistic regression
+

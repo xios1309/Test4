@@ -1,0 +1,67 @@
+472. [471] Thus, the logistic regression model is expressed as: f\left(x\right)=g\left(w⋅x+b\right)
+473. [472] This model outputs a probability, and based on this, you can decide if the prediction should be 0 or 1.
+474. [473] Interpreting Logistic Regression Output
+475. [474] The output of logistic regression can be interpreted as the probability that y is equal to 1 given the input x. For example, if a tumor size x results in an output of 0.7, the model predicts a 70% chance that the tumor is malignant (i.e., y = 1). Consequently, the probability that y = 0 (benign) is
+476. [475] 1 - 0.7 = 0.3, or 30%.
+477. [476] This probability allows us to make decisions based on a threshold (commonly 0.5). If the model outputs a probability greater than 0.5, we predict y = 1 (malignant), and if the probability is less than 0.5, we predict y = 0 (benign).
+478. [477] Logistic Regression in Practice
+479. [478] While logistic regression is widely used for binary classification problems, it can also be applied in a slightly modified form for multiclass classification (known as multinomial logistic regression). Historically, this algorithm has been crucial in fields like online advertising, where companies used variations of logistic regression to predict user behavior and show relevant ads.
+480. [479] lab: Sigmoid function and logistic regression
+481. [480] Decision boundary
+482. [481] The output ( f_{w,b}\left(x\right)) is interpreted as the probability that ( y = 1 ), given the features ( x ). Typically, we use a threshold like 0.5 to determine the class label:
+483. [482] If ( f_{w,b}\left(x\right)) ≥ 0.5 ), predict ( y = 1 ) (positive class).
+484. [483] If ( f_{w,b}\left(x\right)) < 0.5 ), predict ( y = 0 ) (negative class).
+485. [484] Decision Boundary:
+486. [485] The decision boundary is where the model is "undecided" — where (f_{w,b}\left(x\right) = 0.5 ), or equivalently, ( z = 0 ). This occurs when ( w ⋅x + b = 0 ).
+487. [486] For example, in the case of two features ( x_{1}) and (x_{2}), and assuming ( w_{1}=w_{2}=1 ) and b = -3 , the decision boundary is the line ( x_{1}+x_{2}=3 ). This line separates the feature space into two regions:
+488. [487] On one side, \left(w⋅x+b≥0\right), the model predicts ( y = 1 ) (positive class).
+489. [488] On the other side, ( w ⋅x + b < 0 ), the model predicts ( y = 0 ) (negative class).
+490. [489] Non-Linear Decision Boundaries:
+491. [490] Logistic regression can also handle non-linear decision boundaries by including polynomial features. For instance, when using features like ( x_{1}^{2} ) and ( x_{2}^{2} ), the decision boundary can form more complex shapes, like circles or ellipses, depending on the parameters.
+492. [491] using the function ( z=x_{1}^{2}+x_{2}^{2}-1 ) produces a circular decision boundary.
+493. [492] This flexibility allows logistic regression to classify data with more complicated patterns, although it remains a linear classifier by default unless polynomial features are introduced.
+494. [493] Cost function for logistic regression
+495. [494] The cost function in machine learning models is essential, providing a metric to evaluate how well a set of parameters fits the training data. For linear regression, the squared error cost function works well, but for logistic regression, it's not an ideal choice due to its non-convex nature, which leads to multiple local minima that gradient descent can get stuck in. In this video, we explored why squared error is ineffective for logistic regression and introduced a new cost function that ensures convexity, allowing gradient descent to converge reliably to the global minimum.
+496. [495] Understanding the Training Set
+497. [496] In a typical logistic regression scenario, each row in the dataset corresponds to a training example, such as patients undergoing medical diagnosis. Each example has several features—like tumor size or patient age—and the target label (y) is binary, taking the value of either 0 or 1.
+498. [497] Given this, the objective is to choose optimal parameters (w) and (b) that best fit the training data.
+499. [498] Limitations of the Squared Error Cost Function
+500. [499] In linear regression, the squared error cost function is convex and can be minimized using gradient descent. However, for logistic regression, applying the same cost function yields a non-convex cost surface. This makes the model susceptible to getting stuck in local minima, which prevents gradient descent from converging effectively.
+501. [500] Developing a New Cost Function
+502. [501] In order to build a new cost function, one that we'll use for logistic regression. I'm going to change a little bit the definition of the cost function J\left(\vec{w},b\right). In particular, if you look inside this summation, let's call this term inside the loss on a single training example. I'm going to denote the loss via this capital L and as a function of the prediction of the learning algorithm, f of x as well as of the true label y.
+503. [502] J\left(\vec{w},b\right)=\frac{1}{m} \sum_{i=1}^{m} {\frac{1}{2}\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)-y^{\left(i\right)}\right)^{2}} =\frac{1}{m} \sum_{i=1}^{m} { }L\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right), y^{\left(i\right)}\right)
+504. [503] The new loss function for logistic regression is as follows:
+505. [504] L\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right), y^{\left(i\right)}\right)   =    \left\{-log\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)\right) ,            If y^{\left(i\right)} = 1-log\left(1-f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)\right) ,    If y^{\left(i\right)} = 0\right)
+506. [505] f_{w,b}\left(x^{\left(i\right)}\right) is the model's prediction, while y^{\left(i\right)} is the target value.
+507. [506] These definitions make intuitive sense:
+508. [507] If the true label is 1 and the model predicts a value close to 1, the loss is very small (close to 0), indicating that the model is performing well.
+509. [508] If the model predicts a value closer to 0 when the true label is 1, the loss becomes larger, penalizing the model more heavily for poor predictions.
+510. [509] Similarly, when y=0, if the model predicts a value close to 0, the loss is small. However, if the prediction is close to 1, the loss becomes very large.
+511. [510] This new loss function makes the overall cost function convex, meaning gradient descent can reliably find the global minimum. Proving this convexity is beyond the scope of this course, but the key takeaway is that with this choice of loss function, logistic regression avoids the pitfalls of local minima that plagued the squared error cost function.
+512. [511] lab: Logistic loss
+513. [512] Simplified Cost Function for Logistic Regression:
+514. [513] Previously, we defined the loss function L for logistic regression with two cases, one for when the target label y=1 and another for when y=0. To simplify this, we introduced a unified loss function that works for both cases.
+515. [514] Simplified Loss Function:
+516. [515] L\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right), y^{\left(i\right)}\right)=-\left[y^{\left(i\right)}·log\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)\right)+\left(1-y^{\left(i\right)}\right)·log\left(1-f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)\right)\right]
+517. [516] This formulation allows us to express the loss function in a single line without needing to handle the two cases separately.
+518. [517] Simplified Cost Function :
+519. [518] Using the simplified loss function, we can express the cost function as:
+520. [519] J\left(w,b\right)=-\frac{1}{m}\sum_{i=1}^{m} {\left[y^{\left(i\right)}·log\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)\right)+\left(1-y^{\left(i\right)}\right)·log\left(1-f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)\right)\right]}
+521. [520] This is the cost function used to train logistic regression models. It’s convex, meaning that when we apply gradient descent, it is guaranteed to converge to the global minimum.
+522. [521] Why This Cost Function?
+523. [522] The particular choice of this cost function is grounded in statistics, specifically through a method known as Maximum Likelihood Estimation (MLE). MLE helps find the parameters w and b that maximize the likelihood of the observed data, and the derived cost function has a nice property of being convex. This makes gradient descent an effective optimization method for logistic regression.
+524. [523] lab: Cost function for logistic regression
+525. [524] Gradient descent for logistic regression
+526. [525] The goal is to minimize the cost function J\left(w,b\right) by adjusting the parameters w (weights) and b (bias) using gradient descent. Once you find the optimal parameters, the model can make predictions, like estimating the probability that a label y is 1 (e.g., a patient having a disease given certain features).
+527. [526] Gradient descent is the optimization algorithm used to minimize the cost function. The idea is to repeatedly adjust the parameters by taking small steps in the direction of the negative gradient of the cost function.
+528. [527] The general update rule for gradient descent is:
+529. [528] w_{j}≝w_{j}-α\frac{∂J\left(w,b\right)}{∂w_{j}}
+530. [529] b≝b-α\frac{∂J\left(w,b\right)}{∂b}
+531. [530] Where:
+532. [531] α is the learning rate.
+533. [532] \frac{∂J}{∂w_{j}} is the derivative of the cost function with respect to the parameter w_{j}.
+534. [533] \frac{∂J}{∂b} is the derivative of the cost function with respect to b.
+535. [534] Derivatives for Logistic Regression:
+536. [535] The derivatives of the cost function J\left(w,b\right) with respect to w_{j} and b are:
+537. [536] For w_{j}:
+538. [537] \frac{∂J\left(w,b\right)}{∂w_{j}}=\frac{1}{m}\sum_{i=1}^{m} {\left(f\left(x^{\left(i\right)}\right)-y^{\left(i\right)}\right)}x_{j}^{\left(i\right)}

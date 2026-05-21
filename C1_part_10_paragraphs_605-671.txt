@@ -1,0 +1,67 @@
+606. [605] Choosing the Regularization Parameter λ:
+607. [606] The regularization parameter λ controls the trade-off between two objectives:
+608. [607] Minimizing the original cost function (fitting the training data well).
+609. [608] Keeping the parameter values small to reduce overfitting.
+610. [609] A small λ allows the model to fit the data more closely (risk of overfitting), while a large λ forces the parameters to be very small (risk of underfitting).
+611. [610] Effect of λ on Model Performance:
+612. [611] If λ=0: The regularization term has no effect, and the model fits the training data as closely as possible, often leading to overfitting.
+613. [612] If λ is too large: The model will be overly constrained, with parameter values close to 0, resulting in underfitting (the model is too simple and doesn’t capture important patterns in the data).
+614. [613] Choosing the right λ: The goal is to find a balance where λ is not too small (avoiding overfitting) and not too large (avoiding underfitting).
+615. [614] Example: Housing Price Prediction with Regularization
+616. [615] Suppose you are using linear regression to predict housing prices based on multiple features (e.g., size, number of bedrooms).
+617. [616] Without regularization, the model may overfit by assigning large weights to certain features, leading to a highly complex function.
+618. [617] By applying regularization, the model is encouraged to keep the weights smaller, resulting in a smoother, more generalizable prediction function.
+619. [618] Regularized Linear Regression
+620. [619] Gradient Descent for Regularized Linear Regression
+621. [620] Previously, we used gradient descent to minimize the original cost function without regularization. The updates for the parameters w_{j} and b were based on the derivatives of the cost function with respect to those parameters. Now, with regularization, the updates remain similar, except for the derivative with respect to w_{j}.
+622. [621] The updated gradient descent algorithm with regularization looks like this:
+623. [622] For w_{j} (for j=1 to n):
+624. [623] w_{j}≝  w_{j}-α\left(\frac{1}{m}\sum_{i=1}^{m} {\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)-y^{\left(i\right)}\right)}x_{j}^{\left(i\right)}+\frac{λ}{m}w_{j}\right)
+625. [624] This is the regularized gradient update for the parameters w_{j}.The additional term \frac{λ}{m}w_{j} comes from the regularization term in the cost function, which shrinks w_{j}.
+626. [625] For b:
+627. [626] b≝b-α\left(\frac{1}{m}\sum_{i=1}^{m} {\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)-y^{\left(i\right)}\right)}\right)
+628. [627] The update for b remains the same since we do not regularize b.
+629. [628] The regularization term shrinks the weights w_{j}, preventing them from becoming too large, which would lead to overfitting. Here's a more detailed breakdown of how this works:
+630. [629] The new gradient descent update for w_{j} includes an extra term: -α·\frac{λ}{m}w_{j}.
+631. [630] When α (learning rate) and λ (regularization parameter) are small, this term only slightly reduces w_{j} at each step, encouraging smaller weights without drastically changing the update.
+632. [631] The effect is that on every iteration, the weights are slightly shrunk, helping to reduce overfitting.
+633. [632] We can rewrite the update rule for w_{j} to show this shrinking effect more clearly:
+634. [633] w_{j}=  w_{j}(1-α\frac{λ}{m})-α\frac{1}{m}\sum_{i=1}^{m} {\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)-y^{\left(i\right)}\right)}x_{j}^{\left(i\right)}
+635. [634] Here, the term \left(1-α\frac{λ}{m}\right) is a number slightly less than 1, which means that w_{j} is multiplied by this value on each iteration, leading to a gradual shrinking of w_{j}.
+636. [635] Example :
+637. [636] To see this effect in action, suppose:
+638. [637] α=0.01 (learning rate),
+639. [638] λ=1 (regularization parameter),
+640. [639] m=50 (number of training examples).
+641. [640] The shrinking term is:
+642. [641] 1-α\frac{λ}{m}=1-\frac{0.01×1}{50}=0.9998
+643. [642] This means that, on each iteration, w_{j} is multiplied by 0.9998, slightly reducing its value.
+644. [643] By applying this regularization strategy, we reduce the risk of overfitting, especially when dealing
+645. [644] Regularized Logistic Regression
+646. [645] We explore how to apply regularization to logistic regression using gradient descent. The regularized gradient update for logistic regression is quite similar to that for regularized linear regression, with a few key differences due to the logistic function.
+647. [646] Motivation for Regularization in Logistic Regression
+648. [647] Logistic regression can overfit when trained on models with many features, such as high-order polynomial features.
+649. [648] Overfitting can lead to overly complex decision boundaries, which do not generalize well to unseen data.
+650. [649] To reduce overfitting, we introduce regularization, which penalizes large parameter values w_{j}.
+651. [650] Regularized Cost Function for Logistic Regression
+652. [651] The original cost function for logistic regression (without regularization) is:
+653. [652] J\left(w,b\right)=\frac{1}{m}\sum_{i=1}^{m} {\left[-y^{\left(i\right)}log\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)\right)-\left(1-y^{\left(i\right)}\right)log\left(1-f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)\right)\right]}
+654. [653] Where: f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right) is the sigmoid function applied to z=w·x+b.
+655. [654] To add regularization, we modify the cost function by including a penalty term for the weights w_{1},w_{2},…,w_{n} (but not b):
+656. [655] J\left(w,b\right)=\frac{1}{m}\sum_{i=1}^{m} {\left[-y^{\left(i\right)}log\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)\right)-\left(1-y^{\left(i\right)}\right)log\left(1-f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)\right)\right]}+\frac{λ}{2m}\sum_{j=1}^{n} {w_{j}^{2}}
+657. [656] Here:
+658. [657] λ is the regularization parameter that controls the strength of the penalty.
+659. [658] The term \frac{λ}{2m}\sum_{j=1}^{n} {w_{j}^{2}} penalizes large weights, encouraging smaller w_{j} values and thereby reducing overfitting.
+660. [659] Gradient Descent for Regularized Logistic Regression
+661. [660] To minimize this regularized cost function, we use gradient descent. The update rules for the parameters w_{j} and b are derived similarly to how we did for linear regression, but with an additional regularization term for w_{j}.
+662. [661] For w_{j} (for j=1 to n):
+663. [662] w_{j}≝w_{j}-α\left(\frac{1}{m}\sum_{i=1}^{m} {\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)-y^{\left(i\right)}\right)}x_{j}^{\left(i\right)}+\frac{λ}{m}w_{j}\right)
+664. [663] The term \frac{λ}{m}w_{j} comes from the regularization penalty.
+665. [664] This additional term shrinks the weights w_{j}, helping to prevent overfitting.
+666. [665] For b:
+667. [666] b≝b-α\left(\frac{1}{m}\sum_{i=1}^{m} {\left(h_{w}\left(x^{\left(i\right)}\right)-y^{\left(i\right)}\right)}\right)
+668. [667] The update for b does not change with regularization, because we do not penalize b.
+669. [668] The regularization term penalizes the model if the weights w_{j} grow too large, thus controlling the complexity of the model.
+670. [669] Regularization encourages the model to simplify by shrinking weights, which helps it generalize better to unseen data.
+671. [670] lab: Regularization
+672. [671] Programming Assignment: Week 3 practice lab: logistic regression

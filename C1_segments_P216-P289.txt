@@ -1,0 +1,150 @@
+=== P216.S0 ===
+Introduction to Gradient Descent (مقدمة لـ Gradient Descent / الانحدار التدريجي)
+
+=== P217.S0 ===
+شفنا كيفاش القيم المختلفة ديال الـ parameters (w) و (b) كيأترو على الـ cost function (J(w, b)) فالـ linear regression. واخا الاختيار اليدوي ديال هاد الـ parameters كيعاونك تفهم العملية، حنا محتاجين لطريقة منهجية (systematic approach) باش نـ minimize الـ cost function. هنا فين كيدخل دور الـ Gradient Descent.
+
+=== P219.S0 ===
+What is Gradient Descent? (شنو هو الـ Gradient Descent؟)
+
+=== P220.S0 ===
+الـ Gradient Descent هو optimization algorithm (خوارزمية تحسين) كيتستعمل باش نقللو الـ cost functions. كيتستعمل بزاف فالـ machine learning، ماشي غير فالـ linear regression ولكن حتى باش ندربو models معقدة بحال الشبكات العصبية (neural networks فالـ deep learning). الفهم ديال الـ gradient descent هو أساس باش تعرف كيفاش الـ machine learning models كيحسنو الـ parameters ديالهم.
+
+=== P222.S0 ===
+Overview of the Gradient Descent Process (نظرة عامة على عملية الـ Gradient Descent)
+
+=== P223.S0 ===
+Initial Guesses (تخمينات أولية): الـ algorithm كيبدا بإنشاء قيم أولية للـ parameters (w) و (b) (غالبا كنبداو بالزيرو).
+
+=== P224.S0 ===
+Iterative Updates (تحديثات متكررة): الـ parameters كيتحدثو بخطوات صغيرة، والهدف هو ننقصو الـ cost function (J(w, b)). الهدف هو نديرو تغييرات تدريجية كتحرك (w) و (b) لشي قيم كتقلل (J(w, b)).
+
+=== P225.S0 ===
+Minimizing the Cost (تقليل التكلفة): بتحديث الـ parameters شحال من مرة، التكلفة (cost) كتهبط بشوية بشوية حتى كتوصل للـ minimum ولا لشي قيمة قريبة للـ minimum.
+
+=== P227.S0 ===
+Generalization Beyond Linear Regression (تعميم من غير الـ Linear Regression)
+
+=== P228.S0 ===
+الـ Gradient descent مامقتصرش غير على الـ linear regression ولا الـ models لي فيهم غير جوج parameters. تقدر تطبقو فـ models معقدة فين الـ cost function كيعتمد على بزاف ديال الـ parameters \left(\left(w_{1},w_{2},…,w_{n}\right)\right) زيد عليهم (b). نفس العملية كنتبعوها باش نقللو الـ cost function فهاد الحالات.
+
+=== P230.S0 ===
+Visualizing Gradient Descent on a Surface Plot P60 (كيفاش كيبان الـ Gradient Descent فـ Surface Plot)
+
+=== P231.S0 ===
+تخيل واحد الـ surface plot (رسم بياني سطحي 3D) فين المحاور كيمثلو (w) و (b)، والارتفاع كيمثل التكلفة (J(w, b)). الهدف ديال الـ gradient descent هو يمشي فهاد "المنظر" (landscape) وياخد خطوات لأسفل النقاط (الوديان/valleys) فهاد المبيان.
+
+=== P232.S0 ===
+Steepest Descent (أشد انحدار): فكل خطوة، كتعزل الاتجاه لي كيهبطك بحدة لتحت (الاتجاه ديال أشد انحدار).
+
+=== P233.S0 ===
+Moving Towards a Minimum (التحرك لجهة الـ Minimum): مع كل خطوة، كتقرب لـ local minimum (أدنى قيمة محلية)، لي هي أخفض نقطة فالـ cost function.
+
+=== P234.S0 ===
+Local Minima and Starting Points (الـ Local Minima ونقاط الانطلاق)
+
+=== P235.S0 ===
+Local Minima (القيم الدنيا المحلية): الـ Gradient descent يقدر يديك لـ local minima مختلفة على حساب منين بديتي (نقطة الانطلاق). هاد الـ local minima كيمثلو الوديان فهاد الـ surface plot. يلا كانت الدالة فيها بزاف ديال الـ minima، نقطة الانطلاق هي لي كتحدد أيا واد غاطيح فيه.
+
+=== P236.S0 ===
+Interesting Property (خاصية مثيرة للاهتمام): يلا بديتي الـ gradient descent من نقاط مختلفة يقدر يديك لـ local minima مختلفة، حيت الـ algorithm كيتبع الطريق ديال أشد انحدار.
+
+=== P238.S0 ===
+Gradient Descent Algorithm (خوارزمية الانحدار التدريجي)
+
+=== P239.S0 ===
+الـ algorithm كيحدث الـ parameters w و b بشكل متكرر:
+
+=== P240.S0 ===
+w=w-α⋅\frac{∂}{dw}J\left(w,b\right)
+
+=== P241.S0 ===
+b=b-α⋅\frac{∂}{db}J\left(w,b\right)
+
+=== P242.S0 ===
+فين:
+
+=== P243.S0 ===
+- α هي الـ learning rate (معدل التعلم)، لي كتحكم فالحجم ديال كل خطوة. هي واحد الرقم موجب صغير (مثلا 0.01) كيحدد شحال بالزربة ولا بشوية الـ algorithm غادي يهبط. α∈[0,1]
+
+=== P244.S0 ===
+- الجزء ديال المشتقة (partial derivatives \frac{∂}{dw} و \frac{∂}{db}) كيورينا الاتجاه لي خاص نحركو فيه الـ parameters باش ننقصو التكلفة.
+
+=== P246.S0 ===
+Understanding the Equation (فهم المعادلة)
+
+=== P247.S0 ===
+1. Assignment Operator (عامل التعيين): فالكود، المعادلة كتمثل تحديث الـ parameter عبر تعيين قيمة جديدة مبنية على القيمة الحالية ناقص خطوة فاتجاه الـ gradient.
+
+=== P248.S0 ===
+2. Learning Rate (α): كتحكم فحجم الخطوة (step size). α صغيرة كتعطينا تقدم تقيل (خطوات صغار بحال دري صغير)، بينما α كبيرة تقدر تخلي الـ algorithm ينقز ويفوت الـ minimum.
+
+=== P249.S0 ===
+3. Simultaneous Updates (تحديثات متزامنة): بجوج w و b خاصهم يتحدثو فدقة وحدة فكل تكرار باش يكون التطبيق صحيح. هادشي كيضمن بلي الـ parameters بجوجهم تعدلو بناءً على قيمهم الحالية قبل ماتطبق أي تغييرات.
+
+=== P252.S0 ===
+Correct vs Incorrect Implementation (التطبيق الصحيح مقابل الغالط)
+
+=== P253.S0 ===
+- Correct Implementation (التطبيق الصحيح): احسب القيم الجديدة ديال w و b باستعمال متغيرات مؤقتة (temporary variables). ملي تحسب القيم الجداد بجوج، عاد حطهم فـ w و b فدقة وحدة.
+
+=== P255.S0 ===
+Example (مثال):
+
+=== P261.S0 ===
+- Incorrect Implementation (التطبيق الغالط): يلا حدثتي w هي اللولة، ومن بعد استعملتي القيمة المحدثة ديال w باش تحسب b الجديدة، هادشي كيخالف القاعدة ديال التحديث المتزامن (simultaneous update)، وكيعطينا أخطاء.
+
+=== P263.S0 ===
+Convergence (التقارب / الوصول للحل)
+
+=== P264.S0 ===
+الـ algorithm كيبقى يحدث w و b حتى كتوصل الـ cost function J(w, b) لـ minimum ولا كتحبس مابقتش كتغير بزاف. فهاد اللحظة، كنقولو بلي الـ algorithm دار converged (تقارب / وصل للحل).
+
+=== P266.S0 ===
+Gradient descent intuition (حدس الـ Gradient descent)
+
+=== P267.S0 ===
+المصطلح \frac{∂}{dw} كيمثل المشتقة (derivative) (ولا بالضبط، المشتقة الجزئية / partial derivative) ديال الـ cost function بالنسبة لـ w. واخا من الناحية التقنية هادي partial derivative، غادي نسميوها غير المشتقة باش نسهلو الهضرة.
+
+=== P269.S0 ===
+Gradient Descent with One Parameter (الـ Gradient Descent بـ parameter واحد)
+
+=== P270.S0 ===
+باش نبسطو، نعتبرو حالة فيها غير parameter واحد، w. الهدف هو نديرو minimize لـ cost function J(w). قاعدة التحديث كتولي: w=w-α\frac{d}{dw}J\left(w\right)
+
+=== P272.S0 ===
+هنا، الـ gradient descent كيقلب يصغر J(w) بتعديل w. تخيل رسمتي w فالمحور الأفقي و J(w) فالمحور العمودي. ملي كتبدا من شي نقطة معينة فهاد المبيان، الـ gradient descent كيحدث w بالتحرك فالاتجاه لي كينقص الـ cost.
+
+=== P274.S0 ===
+Positive Derivative Example P65 (مثال ديال المشتقة الإيجابية)
+
+=== P275.S0 ===
+يلا كان الميل (المشتقة) فشي نقطة موجب (positive)، يعني المماس (tangent line) ديال المنحنى طالع للفوق، ملي كنقصو α مضروبة فالمشتقة هادشي كينقص w. هادشي كيحرك الـ parameter لليسار فالمبيان، وكينقص الـ cost، وكيقربو من أقل قيمة (minimum) ديال J.
+
+=== P279.S0 ===
+Negative Derivative Example (مثال ديال المشتقة السلبية)
+
+=== P280.S0 ===
+بالعكس، يلا كان الميل سالب (negative)، يعني المماس هابط لتحت، ملي كنقصو α مضروبة فشي قيمة سالبة هادشي كيزيد فـ w. هادشي كيحرك الـ parameter لليمين، ومرة أخرى كينقص الـ cost وكيقربنا من الـ minimum ديال J.
+
+=== P281.S0 ===
+هاد الأمثلة كيبينو كيفاش المشتقة (derivative) كتوجه التحديثات فـ w وكتضمن بلي كل خطوة كتمشي فالاتجاه ديال تقليل التكلفة.
+
+=== P283.S0 ===
+The Learning Rate (معدل التعلم)
+
+=== P284.S0 ===
+واحد العامل أساسي فخوارزمية الـ gradient descent هو كيفاش تختار الـ learning rate α. يلا كانت الـ learning rate صغيرة بزاف، الـ algorithm يقدر ياخد وقت طوييل باش يوصل للحل (converge)، ويلا كانت كبيرة بزااف كتقدر تفوت الـ minimum (overshooting) وماتوصلش للحل كاع.
+
+=== P286.S0 ===
+Choosing the Learning Rate in Gradient Descent (كيفاش تختار الـ Learning Rate فالـ Gradient Descent)
+
+=== P287.S0 ===
+الاختيار ديال الـ learning rate، α، كيأتر بزاف على الفعالية ديال الـ gradient descent. يلا ختاريتي learning rate مامزياناش تقدر تخلي الـ algorithm تقيل ولا يفشل كاع. أجي نشوفو شنو كيوقع ملي كتكون الـ learning rate صغيرة بزاف ولا كبيرة بزاف ونهضرو على كيفاش كيتصرف الـ gradient descent ملي كيكون قريب من الـ local minimum.
+
+=== P288.S0 ===
+When the Learning Rate is Too Small (ملي كتكون الـ Learning Rate صغيرة بزاف)
+
+=== P289.S0 ===
+تخيل معايا شي سيناريو فين الـ learning rate صغيرة بزاااف، مثلا α = 0.0000001. فهاد الحالة، التحديثات ديال الـ parameter w غادي تكون صغييرة بزاف. ها شنو غادي يوقع:
+

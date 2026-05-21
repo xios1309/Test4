@@ -1,0 +1,67 @@
+137. [136] For instance, on the plot of Mount Fuji, you can see horizontal slices of the mountain. Similarly, a contour plot of (J(w, b)) slices the cost function horizontally, resulting in ellipses or ovals that represent points where the cost function has the same value.
+138. [137] On the contour plot, the axes represent (w) and (b), while the concentric ovals represent levels of the cost function (J(w, b)). The center of these ovals is the point where (J(w, b)) reaches its minimum, representing the optimal values of (w) and (b).
+139. [138] Visualizing the 3D Surface as a Contour Plot
+140. [139] Imagine you're flying above the 3D surface of the cost function and looking straight down. This is how a contour plot simplifies the 3D structure into a 2D visualization, with each oval indicating a different height of the cost function.
+141. [140] At the center of the smallest oval lies the minimum of the bowl, where the cost function is minimized. Contour plots are a useful tool because they allow us to visualize the 3D cost function in a two-dimensional space, making it easier to interpret and analyze.
+142. [141] Visualizing examples
+143. [142] Let's explore how different values of (w) and (b) affect the fit and the cost function (J).
+144. [143] Example 1:
+145. [144] Consider a point on the graph (J) where (w = -0.15) and (b = 800). This pair of values corresponds to a function (f(x)) that intersects the vertical axis at 800 and has a slope of (-0.15). However, this line poorly fits the data, resulting in a high cost (J), far from the minimum.
+146. [145] Example 2:
+147. [146] Another example uses (w = 0) and (b = 360). This results in a flat line (f(x) = 360), which still doesn't fit well but is slightly better. The cost is still high, indicating room for improvement.
+148. [147] Example 3:
+149. [148] Yet another set of parameters produces a line (f(x)) that fits even worse, moving further from the cost function's minimum. This demonstrates how crucial the choice of (w) and (b) is.
+150. [149] Example 4:
+151. [150] In the final example, (f(x)) closely fits the training set, with the cost point near the minimum of the cost function. This line minimizes the sum of squared errors, offering a much better fit.
+152. [151] Insights on Parameters and Cost
+153. [152] These visualizations illustrate how different parameter choices affect the line (f(x)) and the cost (J). A better fit corresponds to points on the cost graph closer to the minimum.
+154. [153] Lab: plt_intuition - plt_stationary - plt_update_onclick - soup_bowl()
+155. [154] The optional lab provides practical experience. You can run code to see how varying parameters affect the cost and use interactive plots to visualize the changes.
+156. [155] Introduction to Gradient Descent
+157. [156] We explored how different values of the parameters (w) and (b) impact the cost function (J(w, b)) in linear regression. While manually selecting these parameters can help you understand the process, we need a systematic approach to minimize the cost function. This is where Gradient Descent comes in.
+158. [157] What is Gradient Descent?
+159. [158] Gradient Descent is an optimization algorithm used to minimize cost functions. It’s widely used in machine learning, not just for linear regression but also for training complex models like neural networks (deep learning). Understanding gradient descent is foundational in learning how machine learning models optimize their parameters.
+160. [159] Overview of the Gradient Descent Process
+161. [160] Initial Guesses: The algorithm begins by initializing the parameters (w) and (b) with initial guesses (often set to zero).
+162. [161] Iterative Updates: The parameters are updated in small steps, aiming to reduce the cost function (J(w, b)). The goal is to make incremental changes that move (w) and (b) towards values that minimize (J(w, b)).
+163. [162] Minimizing the Cost: By repeatedly adjusting the parameters, the cost gradually decreases until it reaches a minimum or near-minimum value.
+164. [163] Generalization Beyond Linear Regression
+165. [164] Gradient descent is not limited to linear regression or models with just two parameters. You can apply it to more complex models where the cost function depends on many parameters \left(\left(w_{1},w_{2},…,w_{n}\right)\right) along with (b). The same process is followed to minimize the cost function in these cases.
+166. [165] Visualizing Gradient Descent on a Surface Plot P60
+167. [166] Imagine a 3D surface plot where the axes represent (w) and (b), and the height represents the cost (J(w, b)). The goal of gradient descent is to navigate this "landscape" by taking steps towards the lowest points (valleys) on the plot.
+168. [167] Steepest Descent: At each step, you choose the direction that leads most steeply downhill (the direction of the steepest descent).
+169. [168] Moving Towards a Minimum: With each step, you move closer to a local minimum, which is a low point in the cost function.
+170. [169] Local Minima and Starting Points
+171. [170] Local Minima: Gradient descent may lead to different local minima depending on the starting point. These local minima represent valleys on the surface plot. If the function has multiple minima, the starting point determines which valley you end up in.
+172. [171] Interesting Property: Starting gradient descent from different points can lead you to different local minima, as the algorithm follows the path of steepest descent.
+173. [172] Gradient Descent Algorithm
+174. [173] The algorithm updates the parameters w and b iteratively:
+175. [174] w=w-α⋅\frac{∂}{dw}J\left(w,b\right)
+176. [175] b=b-α⋅\frac{∂}{db}J\left(w,b\right)
+177. [176] Where:
+178. [177] - α is the learning rate, controlling the size of each step. It’s a small positive number (e.g., 0.01) that determines how quickly or slowly the algorithm descends. α∈[0,1]
+179. [178] - The derivative term (partial derivatives \frac{∂}{dw} and \frac{∂}{db}) indicates the direction to move the parameters for reducing the cost.
+180. [179] Understanding the Equation
+181. [180] 1. Assignment Operator: In code, the equation represents updating the parameter by assigning a new value based on its current value minus a step in the gradient direction.
+182. [181] 2. Learning Rate (α): Controls the step size. A small α results in slow progress (baby steps), while a large α may cause the algorithm to overshoot the minimum.
+183. [182] 3. Simultaneous Updates: Both w and b should be updated simultaneously in each iteration for the correct implementation. This ensures that both parameters are adjusted based on their current values before any changes are applied.
+184. [183] Correct vs Incorrect Implementation
+185. [184] - Correct Implementation: Calculate the new values for w and b  using temporary variables. Once both new values are computed, assign them to w and b simultaneously.
+186. [185] Example:
+187. [186] tmp_w = w - α    (derivative of J with respect to w)tmp_b = b - α      (derivative of J with respect to b)w = tmp_wb = tmp_btmp_w = w - α    (derivative of J with respect to w)tmp_b = b - α      (derivative of J with respect to b)w = tmp_wb = tmp_b
+188. [187] - Incorrect Implementation: If you update w first, then use the updated value of w to compute the new b, this breaks the simultaneous update rule, leading to inaccuracies.
+189. [188] Convergence
+190. [189] The algorithm continues to update w and b until the cost function J(w, b) reaches a minimum or stops changing significantly. At this point, the algorithm has converged.
+191. [190] Gradient descent intuition
+192. [191] The term \frac{∂}{dw}  represents the derivative (or more accurately, the partial derivative) of the cost function with respect to w. While technically this is a partial derivative, we'll simply refer to it as the derivative for ease.
+193. [192] Gradient Descent with One Parameter
+194. [193] To simplify, consider a scenario with just one parameter, w. The goal is to minimize a cost function J(w). The update rule becomes: w=w-α\frac{d}{dw}J\left(w\right)
+195. [194] Here, the gradient descent seeks to minimize J(w) by adjusting w. Imagine plotting w on the horizontal axis and J(w) on the vertical axis. Starting from a specific point on this graph, gradient descent updates w by moving in the direction that reduces the cost.
+196. [195] Positive Derivative Example P65
+197. [196] If the slope (derivative) at a point is positive, meaning the tangent line to the curve is sloping upwards, subtracting α times the derivative decreases w. This moves the parameter to the left on the graph, reducing the cost, bringing it closer to the minimum value of J.
+198. [197] Negative Derivative Example
+199. [198] Conversely, if the slope is negative, meaning the tangent slopes downward, subtracting α times a negative value increases w. This moves the parameter to the right, again reducing the cost and moving closer to the minimum of J.
+200. [199] These examples illustrate how the derivative guides the updates in w and ensures that each step moves towards minimizing the cost.
+201. [200] The Learning Rate
+202. [201] One key factor in the gradient descent algorithm is the choice of the learning rate α. A learning rate that's too small may cause the algorithm to take excessively long to converge, while one that's too large can cause overshooting and failure to converge.
+203. [202] Choosing the Learning Rate in Gradient Descent

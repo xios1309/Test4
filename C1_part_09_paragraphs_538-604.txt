@@ -1,0 +1,67 @@
+539. [538] For b:
+540. [539] \frac{∂J\left(w,b\right)}{∂b}=\frac{1}{m}\sum_{i=1}^{m} {\left(f\left(x^{\left(i\right)}\right)-y^{\left(i\right)}\right)}
+541. [540] Here, f\left(x^{\left(i\right)}\right) is the sigmoid function applied to the linear combination of features:
+542. [541] f\left(x^{\left(i\right)}\right)=\frac{1}{1+e^{-\left(w^{T}x^{\left(i\right)}+b\right)}}
+543. [542] This is what distinguishes logistic regression from linear regression. Although the gradient descent update rules look similar for both algorithms, the function f\left(x\right) is different (sigmoid for logistic regression, linear for linear regression).
+544. [543] Similar Concepts: Gradient Descent Monitoring, Vectorized Implementation, and Feature Scaling for Logistic Regression
+545. [544] 1. Monitor Gradient Descent (Learning Curve):
+546. [545] In both linear regression and logistic regression, gradient descent is an iterative process, and it's important to monitor its progress to ensure it is converging towards the minimum of the cost function.
+547. [546] Monitoring helps ensure that the model is not stuck in a local minimum or oscillating without converging.
+548. [547] 2. Vectorized Implementation:
+549. [548] Both linear regression and logistic regression benefit from vectorized implementations, as they share the need to compute gradients for updating the parameters
+550. [549] 3. Feature Scaling:
+551. [550] In both linear regression and logistic regression, applying normalization or standardization (scaling features to a common range, such as [-1, 1] or standardizing to a mean of 0 and standard deviation of 1) prevents the gradient descent from being biased towards larger-valued features, helping gradient descent converge faster.
+552. [551] lab: Gradient descent for logistic regression
+553. [552] lab: Logistic regression with scikit-learn
+554. [553] The Problem of Overfitting
+555. [554] Overfitting:
+556. [555] Overfitting occurs when a model fits the training data too closely, capturing not only the true underlying patterns but also the noise or random fluctuations in the data. This results in a model that performs well on the training set but poorly on unseen data because it fails to generalize.
+557. [556] Example: Fitting a fourth-order polynomial to predict housing prices where the model follows every data point exactly, creating a wiggly curve that does not reflect real-world behavior. This results in high variance, meaning small changes in the dataset can lead to vastly different models.
+558. [557] High variance: When the model is too sensitive to changes in the training data, leading to unpredictable performance on new data.
+559. [558] Underfitting:
+560. [559] Underfitting happens when a model is too simple to capture the underlying patterns in the data. It results in poor performance on both the training set and new data because it fails to learn adequately.
+561. [560] Example: Fitting a straight line to data that clearly follows a more complex pattern, such as housing prices that increase then flatten out. The model does not capture the true relationship between house size and price, leading to high bias.
+562. [561] High bias: When the model has overly simplistic assumptions about the data, causing it to miss important patterns.
+563. [562] Just Right (Optimal Model):
+564. [563] The ideal model strikes a balance between underfitting and overfitting. It captures the true underlying patterns in the data without being overly influenced by noise or irrelevant details.
+565. [564] Example: Using a quadratic model that fits the training data well and generalizes to unseen data. This model has a reasonable complexity and avoids both high bias and high variance.
+566. [565] Overfitting and Underfitting in Classification:
+567. [566] These concepts apply to classification tasks as well. For example, in classifying tumors as malignant or benign using features like tumor size and age, a logistic regression model might produce a linear decision boundary that underfits the data (high bias). Alternatively, a highly complex polynomial model might overfit by creating a wavy, complex boundary that perfectly classifies the training data but fails to generalize (high variance).
+568. [567] The goal in machine learning is to find a model that is neither overfitting nor underfitting—a model that generalizes well to new, unseen data. This balance is essential for creating robust models that can make accurate predictions.
+569. [568] Addressing Overfitting
+570. [569] When your model suffers from overfitting (high variance), it means it fits the training data too closely and doesn't generalize well to new data. Here are three strategies to address overfitting:
+571. [570] 1. Collect More Training Data:
+572. [571] Increasing the size of your training dataset can help your model learn more general patterns, reducing overfitting.
+573. [572] In large datasets, even complex models with many features can perform well because the extra data helps the model avoid overfitting by providing more examples to learn from.
+574. [573] Example: If you are predicting housing prices and can gather more data on house sizes and prices, your model will likely improve and avoid being overly influenced by any outliers or noise in the smaller dataset.
+575. [574] Challenge: Sometimes, acquiring more data isn’t feasible, such as when only a limited number of houses have been sold in a given location.
+576. [575] 2. Feature Selection:
+577. [576] Feature selection involves reducing the number of features used in your model. By using only the most relevant features, you can reduce overfitting.
+578. [577] Overfitting occurs when the model tries to fit patterns in a large number of features, including irrelevant ones.
+579. [578] Example: If your housing price model has many features (e.g., house size, number of bedrooms, distance to the nearest coffee shop, etc.), removing less important features might result in a simpler, better-performing model.
+580. [579] Trade-off: By eliminating some features, you might lose valuable information. So, you need to find the right balance between simplifying the model and retaining useful data.
+581. [580] 3. Regularization:
+582. [581] Regularization is a powerful technique that prevents overfitting by penalizing large parameter values, effectively reducing the influence of some features without completely discarding them.
+583. [582] Regularization encourages the learning algorithm to find a solution where the weights (parameters) are smaller. This prevents the model from fitting the training data too perfectly while still allowing it to capture important patterns.
+584. [583] Example: Instead of eliminating higher-order polynomial terms (e.g., x^{4}), regularization reduces their effect by shrinking their corresponding weights (e.g., w_{4}=0.0001).
+585. [584] There are two common types of regularization:
+586. [585] L2 Regularization (Ridge Regression): This adds a penalty proportional to the square of the magnitude of the weights (shrinks large weights).
+587. [586] L1 Regularization (Lasso Regression): This adds a penalty proportional to the absolute value of the weights, encouraging sparsity (some weights may become exactly zero, effectively removing features).
+588. [587] lab: Overfitting
+589. [588] Cost function with regularization
+590. [589] In this section , we extend the concept of regularization by developing a modified cost function that can be used in a learning algorithm to apply regularization. The goal is to reduce overfitting by penalizing large parameter values.
+591. [590] In a previous example, fitting a high-order polynomial to data resulted in overfitting, where the model captures noise in the training data and fails to generalize to new data.
+592. [591] If you could make the parameters corresponding to higher-order terms (e.g., W_{3}, W_{4}) small or close to 0, the model would look more like a simpler quadratic function, reducing overfitting.
+593. [592] Cost Function with Regularization
+594. [593] To regularize the model, you modify the cost function by adding a penalty term for large parameter values:
+595. [594] J\left(w\right)=\frac{1}{2m}\sum_{i=1}^{m} {\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)-y^{\left(i\right)}\right)^{2}}+\frac{λ}{2m}\sum_{j=1}^{n} {w_{j}^{2}}
+596. [595] The first term is the original mean squared error cost function.
+597. [596] The second term is the regularization term: \frac{λ}{2m}\sum_{j=1}^{n} {w_{j}^{2}}, where:
+598. [597] λ is the regularization parameter that controls the strength of regularization.
+599. [598] w_{j} are the model's parameters (weights).
+600. [599] m is the number of training examples.
+601. [600] Intuition: The regularization term penalizes large values of w_{j}, encouraging smaller parameter values and thus simplifying the model. This prevents the model from fitting noise in the training data (overfitting).
+602. [601] Key Points About Regularization:
+603. [602] Regularizing All Parameters:
+604. [603] Instead of selectively regularizing only certain parameters (e.g., W_{3}, W_{4}), regularization is typically applied to all parameters w_{1} through w_{n}, except for the bias term b.
+605. [604] This encourages the learning algorithm to find a solution where all parameter values are kept small, resulting in a simpler model that generalizes better.

@@ -1,0 +1,67 @@
+271. [270] python
+272. [271] f = 0
+273. [272] for j in range(n):
+274. [273] f += W[j] * x[j]
+275. [274] f += b
+276. [275] This approach works, but it's inefficient, especially when n becomes large.
+277. [276] Vectorized Approach
+278. [277] Using vectorization, you can replace the for-loop with a single line of code that performs the same operation:
+279. [278] python
+280. [279] f = np.dot(W, x) + b
+281. [280] Here, np.dot is a function from the NumPy library, which performs the dot product between the vectors W and x. The benefits of this approach are:
+282. [281] Shorter code: One line instead of a loop.
+283. [282] Faster execution: The np.dot function uses optimized linear algebra routines and can leverage hardware acceleration, especially when n is large.
+284. [283] Benefits of Vectorization
+285. [284] Code Efficiency: Vectorization makes your code more concise, reducing the risk of errors and making it easier to maintain and debug.
+286. [285] Performance Boost: By using optimized libraries like NumPy, vectorized code runs significantly faster than code relying on loops, especially for large datasets. This is because vectorized code can use parallel processing hardware (like CPUs and GPUs), which allows many calculations to be executed simultaneously.
+287. [286] Why is Vectorization Faster?
+288. [287] Behind the scenes, functions like np.dot are highly optimized. They take advantage of your computer’s hardware by running multiple computations in parallel. On systems with GPUs, which are designed for parallel computation, vectorized code can see massive performance gains, especially for tasks like machine learning.
+289. [288] The Parallel Power of Vectorization
+290. [289] Vectorization leverages hardware designed for parallel processing, such as GPUs. Instead of performing operations sequentially, the computer processes all values of W and x in parallel. For example, it multiplies all pairs of values between W and x at the same time, and then uses specialized hardware to add the results together in a highly efficient manner. This parallel execution is a key reason why vectorized code runs significantly faster than non-vectorized code, particularly for large datasets.
+291. [290] Example: Linear Regression with Multiple Features
+292. [291] Consider a scenario with 16 features, where you need to update 16 weights (parameters W_{1} through W_{16}) during gradient descent. Without vectorization, you would update each weight one by one in a for loop:
+293. [292] python
+294. [293] for j in range(16):
+295. [294] W[j] = W[j] - 0.1 * D[j]
+296. [295] However, with vectorization, you can perform all 16 updates simultaneously:
+297. [296] python
+298. [297] W = W - 0.1 * D
+299. [298] This single line of code performs all updates in parallel, making it far more efficient. While the speed difference might not be significant with just 16 features, it becomes crucial when dealing with thousands of features or large datasets. In such cases, vectorization can reduce computation times from hours to mere minutes.
+300. [299] C1_W2_Lab01_Python_Numpy_Vectorization
+301. [300] Gradient Descent for Multiple Regression
+302. [301] Let's break down the implementation of gradient descent for multiple linear regression with vectorization, using Python's NumPy library and vector operations.
+303. [302] For multiple linear regression, the model can be expressed as:
+304. [303] f_{\vec{w},b}\left(\vec{x}\right)=\vec{w}·\vec{x}+b
+305. [304] Where:
+306. [305] w is a vector of parameters of length n.
+307. [306] x is the input feature vector of length n.
+308. [307] b is the bias term (a scalar).
+309. [308] The dot product w·x represents the weighted sum of the features.
+310. [309] Gradient Descent Update Rules
+311. [310] The gradient descent algorithm updates the parameters w and b to minimize the cost function. The update rules are:
+312. [311] w_{j}=w_{j}-α\frac{∂}{∂w_{j}}J\left(w_{1},w_{2},w_{3},…,w_{n},b\right)
+313. [312] b=b-α\frac{∂}{∂b}J\left(w_{1},w_{2},w_{3},…,w_{n},b\right)
+314. [313] Where α is the learning rate, and the partial derivatives (gradients) for w and b are computed as:
+315. [314] For w_{j}:
+316. [315] \frac{∂}{∂w_{j}}J\left(w,b\right)=\frac{1}{m}\sum_{i=1}^{m} {\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)-y^{\left(i\right)}\right)}·x_{j}^{\left(i\right)}
+317. [316] For b:
+318. [317] \frac{∂}{∂b}J\left(w,b\right)=\frac{1}{m}\sum_{i=1}^{m} {\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)-y^{\left(i\right)}\right)}
+319. [318] Normal Equation Method (Quick Aside)
+320. [319] The normal equation provides a closed-form solution to linear regression without needing gradient descent:
+321. [320] w=\left(X^{T}X\right)^{-1}X^{T}y
+322. [321] However, this method is only practical for smaller datasets because computing the inverse of X^{T}X is computationally expensive for large n, making gradient descent the preferred method in most machine learning applications.
+323. [322] C1_W2_Lab02_Multiple_Variable
+324. [323] Feature Scaling - Methods for Scaling Features
+325. [324] In gradient descent, the range of values that each feature takes on can significantly affect how efficiently the algorithm converges. A technique called feature scaling helps improve the speed of gradient descent, especially when dealing with features that have vastly different ranges of values.
+326. [325] Example: Predicting House Prices
+327. [326] Consider a model predicting house prices with two features:
+328. [327] x_{1}: Size of the house (ranges from 300 to 2000 square feet)
+329. [328] x_{2}: Number of bedrooms (ranges from 0 to 5)
+330. [329] In this scenario, x_{1} has a much larger range of values than x_{2}. This discrepancy leads to the parameters w_{1} (for size) and w_{2} (for bedrooms) behaving very differently. For example, if w_{1}=50 and w_{2}=0.1, the prediction is far off, whereas when w_{1}=0.1 and w_{2}=50, the prediction is accurate.
+331. [330] Impact on Gradient Descent
+332. [331] When features have widely different scales, the cost function's contour plot forms elongated ellipses. This causes gradient descent to "bounce" around inefficiently before converging to the minimum, especially when one feature dominates in magnitude over the others.
+333. [332] Solution: Feature Scaling
+334. [333] By scaling features so they all take on similar ranges (e.g., between 0 and 1), the contour plot becomes more circular, and gradient descent can take a more direct path to the global minimum. This can significantly speed up convergence.
+335. [334] Methods for Scaling Features
+336. [335] Feature scaling is a technique used to normalize the range of features, especially when different features take on vastly different values. This is crucial in gradient descent to ensure that the algorithm converges faster and more efficiently.
+337. [336] Simple Scaling by Max Value

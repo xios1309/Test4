@@ -1,0 +1,150 @@
+=== P683.S0 ===
+Apply the sigmoid function (تطبيق الدالة السينية): دوز القيمة ديال ( z ) وسط الـ sigmoid function باش تعطي احتمال (probability) كيتراوح بين 0 و 1.
+
+=== P684.S0 ===
+وبالتالي، הـ logistic regression model كنعبرو عليه بـ: f\left(x\right)=g\left(w⋅x+b\right)
+
+=== P685.S0 ===
+هاد الـ model كيعطي احتمال (probability)، وبناءً عليه، تقدر تقرر واش الـ prediction خاص يكون 0 ولا 1.
+
+=== P687.S0 ===
+Interpreting Logistic Regression Output (تفسير مخرجات الـ Logistic Regression)
+
+=== P688.S0 ===
+الـ output ديال הـ logistic regression يقدر يتفسر كـ الاحتمال بلي y كتساوي 1 بناءً على الـ input x. مثلا، يلا كان حجم الورم x عطانا output ديال 0.7، الـ model كيتوقع 70% ديال الحظوظ بلي الورم خبيث (يعني y = 1). وعليه، الاحتمال بلي y = 0 (حميد) هو
+
+=== P689.S0 ===
+1 - 0.7 = 0.3، يعني 30%.
+
+=== P690.S0 ===
+هاد الاحتمال كيعاونا ناخدو قرارات بناءً على شي عتبة / threshold (غالبا كتكون 0.5). يلا הـ model عطانا احتمال كبر من 0.5، كنتوقعو y = 1 (خبيث)، ويلا كان الاحتمال قل من 0.5، كنتوقعو y = 0 (حميد).
+
+=== P692.S0 ===
+Logistic Regression in Practice (الـ Logistic Regression فالتطبيق)
+
+=== P693.S0 ===
+واخا الـ logistic regression كيتستعمل بزاف فمشاكل الـ binary classification، يقدر يتطبق حتى فنسخة معدلة شوية فـ multiclass classification (التصنيف المتعدد الفئات) (لي كيتسمى multinomial logistic regression). تاريخيا، هاد הـ algorithm كان حاسم فمجالات بحال الإعلانات فالأنترنيت، فين الشركات كانو كيستعملو نسخ من الـ logistic regression باش يتوقعو سلوك المستخدمين ويبينو ليهم الإعلانات المناسبة.
+
+=== P696.S0 ===
+lab: Sigmoid function and logistic regression (مختبر: الدالة السينية والانحدار اللوجستي)
+
+=== P698.S0 ===
+Decision boundary (حدود القرار)
+
+=== P699.S0 ===
+الـ output ( f_{w,b}\left(x\right)) كيتفسر كاحتمال بلي ( y = 1 )، بناءً على الـ features ( x ). غالبا، كنستعملو عتبة (threshold) بحال 0.5 باش نحددو فئة הـ label:
+
+=== P700.S0 ===
+يلا كانت ( f_{w,b}\left(x\right)) ≥ 0.5 )، توقع ( y = 1 ) (positive class / فئة إيجابية).
+
+=== P701.S0 ===
+يلا كانت ( f_{w,b}\left(x\right)) < 0.5 )، توقع ( y = 0 ) (negative class / فئة سلبية).
+
+=== P703.S0 ===
+Decision Boundary (حدود القرار):
+
+=== P704.S0 ===
+الـ Decision boundary هي فين הـ model كيكون "متردد" — فين (f_{w,b}\left(x\right) = 0.5 )، أو بمعنى آخور، ( z = 0 ). هادشي كيوقع ملي ( w ⋅x + b = 0 ).
+
+=== P705.S0 ===
+مثلا، فحالة جوج ديال الـ features ( x_{1}) و (x_{2})، ونفترضو بلي ( w_{1}=w_{2}=1 ) و b = -3، الـ decision boundary هي الخط ( x_{1}+x_{2}=3 ). هاد الخط كيقسم الفضاء ديال الـ features لجوج مناطق:
+
+=== P706.S0 ===
+فواحد الجيهة، \left(w⋅x+b≥0\right)، الـ model كيتوقع ( y = 1 ) (positive class).
+
+=== P707.S0 ===
+فالجيهة الأخرى، ( w ⋅x + b < 0 )، הـ model كيتوقع ( y = 0 ) (negative class).
+
+=== P709.S0 ===
+Non-Linear Decision Boundaries (حدود قرار غير خطية):
+
+=== P710.S0 ===
+الـ Logistic regression يقدر حتى يتعامل مع decision boundaries ماشي خطية (non-linear) بإدخال polynomial features. مثلا، فاش كنستعملو features بحال ( x_{1}^{2} ) و ( x_{2}^{2} )، الـ decision boundary تقدر تشكل أشكال معقدة كتر، بحال دوائر ولا أشكال بيضاوية، على حساب الـ parameters.
+
+=== P711.S0 ===
+باستعمال الدالة ( z=x_{1}^{2}+x_{2}^{2}-1 )، كيعطينا decision boundary دائرية.
+
+=== P712.S0 ===
+هاد المرونة كتخلي الـ logistic regression يصنف data عندها أنماط (patterns) معقدة كتر، واخا كيبقى linear classifier (مصنف خطي) افتراضيا يلا مادخلناش الـ polynomial features.
+
+=== P715.S0 ===
+Cost function for logistic regression (دالة التكلفة ديال الـ Logistic regression)
+
+=== P716.S0 ===
+الـ cost function فالـ machine learning models أساسية، كتعطينا مقياس باش نقيمو شحال مجموعة ديال الـ parameters كتوافق الـ training data. فالـ linear regression، الـ squared error cost function خدامة مزيان، ولكن فالـ logistic regression، ماشي خيار مثالي حيت non-convex (ماشي محدبة)، وهادشي كيعطينا بزاف ديال الـ local minima לי gradient descent يقدر يوحل فيهم. فهاد الفيديو، شفنا علاش squared error ماخدااماش للـ logistic regression وقدمنا cost function جديدة لي كتضمن الـ convexity (التحدب)، وهادشي كيخلي الـ gradient descent يوصل للحل (converge) بشكل موثوق للـ global minimum.
+
+=== P718.S0 ===
+Understanding the Training Set (فهم مجموعة التدريب)
+
+=== P719.S0 ===
+فسيناريو عادي ديال logistic regression، كل صف فالـ dataset كيتوافق مع training example، بحال مرضى كيديرو تشخيص طبي. كل مثال عندو بزاف ديال الـ features — بحال حجم الورم ولا عمر المريض — والـ target label (الهدف y) كيكون binary، كياخد إما القيمة 0 ولا 1.
+
+=== P720.S0 ===
+بناءً على هادشي، الهدف هو نعزلو optimal parameters (المعلمات المثالية w و b) لي كيوافقو הـ training data مزيان.
+
+=== P722.S0 ===
+Limitations of the Squared Error Cost Function (حدود دالة التكلفة المربعة)
+
+=== P723.S0 ===
+فالـ linear regression، الـ squared error cost function كتكون convex وكنقدرو نديرو ليها minimize باستعمال הـ gradient descent. ولكن، فالـ logistic regression، يلا طبقنا نفس الـ cost function غادي يعطينا cost surface לי non-convex. هادشي كيخلي הـ model معرض يوحل فـ local minima، وهادشي كيمنع الـ gradient descent باش يوصل للحل بفعالية.
+
+=== P724.S0 ===
+Developing a New Cost Function (تطوير دالة تكلفة جديدة)
+
+=== P725.S0 ===
+باش نبنيو cost function جديدة، لي غادي نستعملوها فالـ logistic regression. غادي نبدل شوية التعريف ديال הـ cost function J\left(\vec{w},b\right). بالضبط، يلا شفتي لداخل ديال הـ summation (الجمع)، غادي نسميو هاد الجزء لي لداخل "الخسارة" (loss) فـ training example واحد. غادي نرمز لهاد الـ loss بـ L كبيرة وكدالة للـ prediction ديال الـ learning algorithm، f لـ x وكذلك للـ label الحقيقي y.
+
+=== P728.S0 ===
+الـ loss function (دالة الخسارة) الجديدة ديال الـ logistic regression هي كالتالي:
+
+=== P729.S0 ===
+L\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right), y^{\left(i\right)}\right)   =    \left\{-log\left(f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)\right) ,            If y^{\left(i\right)} = 1-log\left(1-f_{\vec{w},b}\left(\vec{x}^{\left(i\right)}\right)\right) ,    If y^{\left(i\right)} = 0\right)
+
+=== P730.S0 ===
+f_{w,b}\left(x^{\left(i\right)}\right) هو הـ prediction ديال הـ model، و y^{\left(i\right)} هي הـ target value (القيمة المستهدفة).
+
+=== P732.S0 ===
+هاد التعاريف منطقية بزااف (make intuitive sense):
+
+=== P733.S0 ===
+يلا كان הـ label الحقيقي 1 و הـ model توقع قيمة قريبة لـ 1، الـ loss كيكون صغير بزااف (قريب لـ 0)، وهادشي كيعني بلي הـ model خدام مزيان.
+
+=== P734.S0 ===
+يلا הـ model توقع قيمة قريبة لـ 0 فاش הـ label الحقيقي هو 1، הـ loss كيولي كبير، وهادشي كيعاقب الـ model بزاف على التوقعات الخايبة.
+
+=== P735.S0 ===
+بنفس الطريقة، ملي y=0، يلا توقع הـ model قيمة قريبة لـ 0، הـ loss كيكون صغير. ولكن، يلا الـ prediction كانت قريبة لـ 1، הـ loss كيولي كبير بزااف.
+
+=== P736.S0 ===
+هاد الـ loss function الجديدة كتخلي الـ cost function الإجمالية convex، يعني הـ gradient descent كيقدر يلقى הـ global minimum بشكل موثوق. باش تبرهن هاد הـ convexity هادشي خارج على النطاق ديال هاد الكورس، ولكن الخلاصة هي بلي بهاد الاختيار ديال הـ loss function، הـ logistic regression كيتفادى المشاكل ديال הـ local minima لي كانت كتعاني منها הـ squared error cost function.
+
+=== P737.S0 ===
+lab: Logistic loss (مختبر: الخسارة اللوجستية)
+
+=== P739.S0 ===
+Simplified Cost Function for Logistic Regression (دالة التكلفة المبسطة للـ Logistic Regression):
+
+=== P740.S0 ===
+قبل، عرفنا הـ loss function L للـ logistic regression بجوج حالات، وحدة ملي الـ target label y=1 ووحدة أخرى ملي y=0. باش نبسطو هادشي، قدمنا loss function موحدة (unified) لي خدامة للحالات بجوج.
+
+=== P741.S0 ===
+Simplified Loss Function (دالة الخسارة المبسطة):
+
+=== P743.S0 ===
+هاد الصياغة كتخلينا نعبرو على الـ loss function فسطر واحد بلا مانحتاجو نتعاملو مع الحالات بجوج كل وحدة بوحدها.
+
+=== P744.S0 ===
+Simplified Cost Function (دالة التكلفة المبسطة):
+
+=== P745.S0 ===
+باستعمال הـ loss function المبسطة، نقدرو نعبرو على הـ cost function هاكا:
+
+=== P747.S0 ===
+هادي هي الـ cost function لي كتستعمل باش ندربو הـ logistic regression models. هي convex، وهادشي كيعني بلي ملي كنطبقو הـ gradient descent، راه مضمون يوصل (converge) للـ global minimum.
+
+=== P748.S0 ===
+Why This Cost Function? (علاش هاد دالة التكلفة؟)
+
+=== P749.S0 ===
+الاختيار ديال هاد الـ cost function بالضبط مبني على الإحصاء (statistics)، وبالضبط على طريقة كتسمى Maximum Likelihood Estimation (MLE). الـ MLE كيعاون باش نلقاو الـ parameters w و b لي كيعطيو الماكسيموم ديال الـ likelihood (الاحتمالية) ديال הـ data لي شفناها، وهاد الـ cost function لي استنتجناها عندها خاصية زوينة وهي أنها convex. هادشي كيخلي הـ gradient descent طريقة تحسين فعالة للـ logistic regression.
+

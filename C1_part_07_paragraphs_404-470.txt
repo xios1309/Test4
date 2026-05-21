@@ -1,0 +1,67 @@
+405. [404] x_{1}: The width of the lot (also called the frontage).
+406. [405] x_{2}: The depth of the lot.
+407. [406] A simple linear model might be:     f\left(x\right)=w_{1}x_{1}+w_{2}x_{2}+b
+408. [407] This model uses the frontage and depth separately, which may provide a decent prediction.
+409. [408] Creating a New Feature
+410. [409] You might notice that land area (width × depth) is more indicative of the price than width and depth alone.In this case, you can define a new feature:   x_{3}=x_{1}×x_{2}
+411. [410] This new feature, x_{3}, represents the area of the lot, which is likely more predictive of house price.
+412. [411] The updated model could be:
+413. [412] f\left(x\right)=w_{1}x_{1}+w_{2}x_{2}+w_{3}x_{3}+b
+414. [413] Now, the algorithm can automatically learn the importance of the area alongside the frontage and depth.
+415. [414] Benefits of Feature Engineering
+416. [415] By creating features that better represent the underlying data, you make it easier for the learning algorithm to find patterns, which can result in more accurate predictions.
+417. [416] The choice of features can allow the model to capture more complex relationships within the data.
+418. [417] In addition to combining features, you can also use feature engineering to enable your model to fit curves and non-linear relationships.This opens up the possibility of modeling more complex patterns that simple linear models might miss.
+419. [418] Polynomial Regression
+420. [419] Many real-world problems require fitting non-linear curves. By extending multiple linear regression and using feature engineering, we can introduce polynomial regression. This technique allows us to fit curves to the data by incorporating higher-order powers of the original features.
+421. [420] Consider a dataset where the feature x represents the size of a house, and you're predicting the price.If you plot the data, it may not follow a straight line, so fitting a linear model won’t work well.
+422. [421] f\left(x\right)=w_{1}x+b
+423. [422] To better fit the data, you can introduce polynomial features, such as x^{2} (size squared), to allow the model to fit curves.
+424. [423] Quadratic and Cubic Models
+425. [424] A quadratic model includes x^{2}, which can capture curves in the data:     f\left(x\right)=w_{1}x+w_{2}x^{2}+b
+426. [425] However, a quadratic function eventually curves back down, which may not be realistic (e.g., house prices shouldn’t decrease as size increases).
+427. [426] To address this, you can try a cubic model:         f\left(x\right)=w_{1}x+w_{2}x^{2}+w_{3}x^{3}+b
+428. [427] The cubic model can capture more complex relationships, where the price increases as the size increases, without curving downward.
+429. [428] You can also introduce other transformations, such as the square root of x. f\left(x\right)=w_{1}x+w_{2}\sqrt{x}+b The square root function is less steep than x and doesn't curve back down, making it another useful transformation depending on the problem.
+430. [429] In general, polynomial regression involves introducing higher-order terms (e.g., x^{2}, x^{3}, etc.) as new features. These features help the model capture more complex patterns in the data.
+431. [430] Importance of Feature Scaling
+432. [431] When using polynomial regression, feature scaling becomes crucial.
+433. [432] For instance, if the feature x (size) ranges from 1 to 1,000, then x^{2} will range from 1 to 1,000,000, and x^{3} will range from 1 to 1 billion.
+434. [433] These vastly different scales can lead to poor performance in gradient descent. You should apply feature scaling to ensure that all features have comparable ranges.
+435. [434] C1_W2_Lab04_FeatEng_PolyReg: explore feature engineering and polynomial regression
+436. [435] In practical machine learning, tools like Scikit-learn provide easy-to-use functions for implementing polynomial regression. In just a few lines of code, you can create and train polynomial models using this library.
+437. [436] C1_W2_Lab05_Sklearn_GD: Utilize scikit-learn to implement linear regression using Gradient Descent
+438. [437] Programming Assignment Week 2 practice lab Linear regression
+439. [438] Week 3: Classification
+440. [439] Motivations
+441. [440] In the third week of this course, we move from linear regression, which predicts numerical values, to classification problems, where the output variable (denoted as y) can take on only one of a small set of possible values, unlike the infinite range in linear regression. This week introduces one of the most widely used algorithms for classification: logistic regression.
+442. [441] Linear Regression's Limitations in Classification
+443. [442] While linear regression works well for predicting continuous values, it struggles with classification tasks. In classification, we predict specific categories, such as whether an email is spam or not, or whether a financial transaction is fraudulent. For these tasks, linear regression is unsuitable because it predicts a range of values, which doesn't align with the discrete outcomes needed in classification problems.
+444. [443] Binary Classification
+445. [444] Most classification problems are binary, meaning they have only two possible outcomes, such as:
+446. [445] Spam or not spam.
+447. [446] Fraudulent or legitimate financial transaction.
+448. [447] Malignant or benign tumor.
+449. [448] In binary classification, we often label the two possible outcomes as "0" or "1", with 0 representing the negative class (absence of the condition) and 1 representing the positive class (presence of the condition).
+450. [449] Attempting to Use Linear Regression for Classification
+451. [450] We could try to apply linear regression to a classification problem by fitting a straight line to the data and using a threshold to classify the outcomes.
+452. [451] For example, if the model outputs a value below 0.5, we classify the result as "0" (non-malignant), and if it's above 0.5, we classify it as "1" (malignant).
+453. [452] However, linear regression can lead to poor results. For example, adding a single outlier data point might shift the entire regression line, leading to incorrect classifications. This happens because linear regression isn’t designed to handle discrete output labels and can produce values outside the desired range of 0 to 1, such as negative values or values greater than 1, which do not correspond to valid classifications.
+454. [453] Logistic Regression: A Better Solution for Classification
+455. [454] To address these issues, we turn to logistic regression. Unlike linear regression, logistic regression constrains the output to values between 0 and 1, which are suitable for binary classification. Logistic regression does this by using the logistic function (or sigmoid function) to model the probability that a given input belongs to the positive class. This helps avoid the problems we saw with linear regression and ensures a more robust model for classification tasks.
+456. [455] One point of potential confusion is the term "regression" in logistic regression, which suggests a relationship with linear regression. However, despite the name, logistic regression is used for classification, not for predicting continuous values.
+457. [456] lab: Classification
+458. [457] Logistic Regression
+459. [458] Logistic regression is one of the most widely used classification algorithms. It's employed in a variety of applications, such as predicting whether a tumor is malignant or benign, classifying spam emails, and even powering online advertisements. This section will build on previous lessons by explaining how logistic regression differs from linear regression and why it is ideal for classification problems.
+460. [459] Binary Classification Problem
+461. [460] Let's return to the example of classifying tumors as malignant (positive class, labeled as 1) or benign (negative class, labeled as 0). In logistic regression, the goal is to predict the probability that the label y will be 1 (malignant) given certain input features (e.g., tumor size).
+462. [461] The output is a probability between 0 and 1, which can then be used to make a classification decision.
+463. [462] In this case, the horizontal axis represents tumor size, and the vertical axis takes values of 0 or 1, representing the binary nature of the classification. While linear regression tries to fit a straight line to the data, logistic regression fits an S-shaped curve—a sigmoid function—that better represents the probabilities associated with classification.
+464. [463] The Sigmoid Function
+465. [464] At the heart of logistic regression is the sigmoid function (also called the logistic function). The sigmoid function maps any input (from negative infinity to positive infinity) to a value between 0 and 1, which makes it ideal for binary classification. The function is defined as:
+466. [465] g\left(z\right) = \frac{1}{1 + e^{-z}}
+467. [466] Where z can take any real value. When ( z ) is a large positive number, ( g(z) ) approaches 1, and when ( z ) is a large negative number, ( g(z) ) approaches 0. The function outputs 0.5 when ( z = 0 ), creating the classic S-shaped curve.
+468. [467] Building the Logistic Regression Model
+469. [468] The logistic regression model is built in two steps:
+470. [469] Linear combination of input features: First, calculate z = w ⋅x + b , where ( w ) represents the model parameters (weights), ( x ) represents the input features, and ( b ) is the bias term.
+471. [470] Apply the sigmoid function: Pass the value of ( z ) through the sigmoid function to output a probability between 0 and 1.

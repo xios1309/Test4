@@ -1,0 +1,150 @@
+=== P382.S0 ===
+الـ model دابا نقدرو نكتبوه بطريقة أخرى باستعمال الجداء النقطي (dot product): f_{W,b}\left(X\right)=W⋅X+b
+
+=== P384.S0 ===
+الـ dot product كيحسب المجموع ديال الجداءات ديال المكونات المقابلة من (W) و (X):
+
+=== P387.S0 ===
+Multiple Linear Regression (الانحدار الخطي المتعدد):
+
+=== P388.S0 ===
+هاد الطريقة ديال استعمال multiple features كتسمى Multiple Linear Regression، باش نفرقوها على Univariate Linear Regression، لي كتستعمل غير feature وحدة. واخا كيتشابهو فالسميات، مهم نلاحظو بلي Multivariate Regression كيقصد مفهوم آخور فشكل.
+
+=== P390.S0 ===
+Vectorization (التوجيه / الحوسبة الموجهة)
+
+=== P391.S0 ===
+الـ Vectorization هي واحد التقنية قوية بزاف كتحسن الفعالية والأداء ديال خوارزميات الـ machine learning بإنها كتحسن لا البنية ديال الكود لا السرعة ديال الحساب. هاد المفهوم كيعتامد على المكتبات الرقمية الحديثة والـ hardware، بحال الـ GPUs (كروت الشاشة/Graphics Processing Units)، باش يدير حسابات كبيرة بفعالية.
+
+=== P392.S0 ===
+What is Vectorization? (شنو هو الـ Vectorization؟)
+
+=== P393.S0 ===
+الـ Vectorization كيخلي العمليات لي فيها حسابات متعددة (بحال الجمع ولا الضرب ديال بزاف د الأرقام) تدار فخطوة وحدة. ملي كتكتب كود vectorized، كيكون قصير ومحسّن (optimized) باش يخدم بالزربة، حيت كيقدر يستاغل القدرات ديال الـ parallel processing (المعالجة المتوازية) لي كاينة فالـ CPUs والـ GPUs.
+
+=== P394.S0 ===
+Example of Non-Vectorized Code (مثال ديال كود ماشي Vectorized)
+
+=== P395.S0 ===
+نعتبرو واحد الـ model بسيط عندو parameters لي هما W و b، فين W هو vector ديال الـ weights، و x هو vector ديال الـ features. نقولو عندك تلاتة ديال الـ features، يعني n=3.
+
+=== P396.S0 ===
+فالكود، هادشي نقدروا نديروه بـ for-loop:
+
+=== P397.S0 ===
+python
+
+=== P398.S0 ===
+f = 0
+
+=== P399.S0 ===
+for j in range(n):
+
+=== P400.S0 ===
+f += W[j] * x[j]
+
+=== P401.S0 ===
+f += b
+
+=== P402.S0 ===
+هاد الطريقة خدامة، ولكنها تقيلة، خصوصا ملي n كتولي كبيرة بزاف.
+
+=== P403.S0 ===
+Vectorized Approach (المقاربة الموجهة / Vectorized)
+
+=== P404.S0 ===
+باستعمال الـ vectorization، تقدر تبدل الـ for-loop بسطر واحد ديال الكود لي كيدير نفس العملية:
+
+=== P405.S0 ===
+python
+
+=== P406.S0 ===
+f = np.dot(W, x) + b
+
+=== P407.S0 ===
+هنا، np.dot هي دالة من مكتبة NumPy، لي كتحسب الـ dot product (الجداء النقطي) بين المتجهات W و x. المزايا ديال هاد المقاربة هما:
+
+=== P408.S0 ===
+Shorter code (كود قصير): سطر واحد فبلاصت loop (حلقة).
+
+=== P409.S0 ===
+Faster execution (تنفيذ سريع): الدالة np.dot كتستعمل خوارزميات محسنة ديال الجبر الخطي وكتقدر تستاغل التسريع ديال الـ hardware (hardware acceleration)، خصوصا ملي n كتكون كبيرة.
+
+=== P411.S0 ===
+Benefits of Vectorization (مزايا الـ Vectorization)
+
+=== P412.S0 ===
+Code Efficiency (فعالية الكود): الـ Vectorization كيخلي الكود ديالك موجز (concise)، وهادشي كينقص من احتمال الأخطاء وكيسهل الصيانة وتصحيح الأخطاء (debugging).
+
+=== P413.S0 ===
+Performance Boost (زيادة فالأداء): باستعمال مكتبات محسنة بحال NumPy، الكود الـ vectorized كيخدم أسرع بزاااف من الكود لي كيعتامد على الـ loops، خصوصا فالـ datasets الكبيرة. هادشي حيت الكود الـ vectorized كيقدر يستعمل أجهزة الـ parallel processing (المعالجة المتوازية) (بحال CPUs و GPUs)، وهادشي كيخلي بزاف ديال الحسابات تدار فنفس الوقت.
+
+=== P415.S0 ===
+Why is Vectorization Faster? (علاش الـ Vectorization سريع كتر؟)
+
+=== P416.S0 ===
+فالكواليس (Behind the scenes)، دوال بحال np.dot محسنة بزاف. كيستاغلو الـ hardware ديال البيسي ديالك بإنهم كيخدمو عمليات متعددة بشكل متوازي (in parallel). فالأنظمة لي فيها GPUs، لي مصممة للحسابات المتوازية، الكود الـ vectorized كيقدر يبين زيادات هائلة فالأداء، خصوصا فمهام بحال الـ machine learning.
+
+=== P418.S0 ===
+The Parallel Power of Vectorization (القوة المتوازية ديال الـ Vectorization)
+
+=== P419.S0 ===
+الـ Vectorization كيستاغل أجهزة مصممة للـ parallel processing، بحال الـ GPUs. فبلاصت ما يدير العمليات بالتتابع وحدة مورا وحدة، البيسي كيعالج ڭاع القيم ديال W و x بشكل متوازي. مثلا، كيضرب ڭاع الأزواج ديال القيم بين W و x فنفس الوقت، ومن بعد كيستعمل hardware سبيسيال باش يجمع النتائج بواحد الطريقة فعالة بزااف. هاد التنفيذ المتوازي هو السبب الرئيسي علاش الكود الـ vectorized كيخدم أسرع بزاااف من الكود لي ماشي vectorized، خصوصا مع الـ datasets الكبيرة.
+
+=== P420.S0 ===
+Example: Linear Regression with Multiple Features (مثال: الانحدار الخطي بميزات متعددة)
+
+=== P421.S0 ===
+تخيل شي سيناريو فيه 16 feature، فين خاصك تحدث 16 weight (الـ parameters من W_{1} تال W_{16}) خلال الـ gradient descent. بلا vectorization، غتحدث كل weight بوحدو فـ for loop:
+
+=== P422.S0 ===
+python
+
+=== P423.S0 ===
+for j in range(16):
+
+=== P424.S0 ===
+W[j] = W[j] - 0.1 * D[j]
+
+=== P425.S0 ===
+ولكن، بالـ vectorization، تقدر تدير هاد 16 تحديث كاملين فنفس الوقت:
+
+=== P426.S0 ===
+python
+
+=== P427.S0 ===
+W = W - 0.1 * D
+
+=== P428.S0 ===
+هاد السطر الواحد ديال الكود كيدير ڭاع التحديثات بالتوازي (in parallel)، وهادشي كيخليه فعال كتر بزااف. واخا الفرق فالسرعة يقدر مايبانش مهم بـ 16 feature بوحدها، كيولي حاسم ملي كنخدمو بآلاف الـ features ولا datasets كبيرة. فهاد الحالات، الـ vectorization كيقدر ينقص أوقات الحساب من سوايع لدقايق معدودة.
+
+=== P429.S0 ===
+C1_W2_Lab01_Python_Numpy_Vectorization
+
+=== P431.S0 ===
+Gradient Descent for Multiple Regression (الانحدار التدريجي للانحدار المتعدد)
+
+=== P432.S0 ===
+أجي نفصلو التطبيق ديال الـ gradient descent للـ multiple linear regression باستعمال الـ vectorization، خدامين بمكتبة NumPy ديال Python والعمليات على المتجهات (vector operations).
+
+=== P433.S0 ===
+بالنسبة للـ multiple linear regression، الـ model كيتعبر عليه بـ:
+
+=== P435.S0 ===
+فين:
+
+=== P436.S0 ===
+w هو vector ديال الـ parameters الطول ديالو n.
+
+=== P437.S0 ===
+x هو الـ input feature vector (متجه ميزات الإدخال) الطول ديالو n.
+
+=== P438.S0 ===
+b هو الـ bias (رقم عادي / scalar).
+
+=== P439.S0 ===
+الـ dot product (الجداء النقطي) w·x كيمثل المجموع الموزون (weighted sum) ديال الـ features.
+
+=== P441.S0 ===
+Gradient Descent Update Rules (قواعد التحديث ديال الـ Gradient Descent)
+

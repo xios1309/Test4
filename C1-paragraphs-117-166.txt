@@ -1,0 +1,50 @@
+[116] 1. Model Setup:
+[117] You start with a training set that contains input features ( x ) and corresponding output targets ( y ). The linear model used to fit this data is represented by the equation:
+[118] Here:
+[119] ( w ) (the weight) is the slope of the line.
+[120] ( b ) (the bias) is the intercept, or where the line crosses the y-axis.
+[121] These two variables, ( w ) and ( b ), are the parameters of the model, and they determine how the line looks on a graph. The goal of linear regression is to find the best values for ( w ) and ( b ) that result in a line fitting the data well.
+[122] 2. Understanding the Role of ( w ) and ( b ):
+[123] ( w ) (the slope): Changing the value of ( w ) alters the steepness of the line. A higher ( w ) results in a steeper slope, while a smaller ( w ) makes the line flatter.
+[124] ( b ) (the intercept): This shifts the line up or down. Changing ( b ) moves the line without affecting its slope.
+[125] For instance: P37
+[126] If ( w = 0 ) and ( b = 1.5 ), the line is horizontal at ( y = 1.5 ).
+[127] If ( w = 0.5 ) and ( b = 0 ), the line goes through the origin with a slope of 0.5.
+[128] 3. Measuring the Error:
+[129] To figure out how well a line fits the training data, we need to measure the error. For any training example  , the model makes a prediction (  ), which is calculated by:
+[130] The error for a single example is the difference between the predicted value (  ) and the actual value (  ), given by:
+[131] 4. Constructing the Cost Function:
+[132] To evaluate the performance of the model across all training examples, we sum the squared errors for each example. The squared error ensures that both over-predictions and under-predictions contribute positively to the total error.
+[133] The cost function ( J(w, b) ), also known as the squared error cost function, is defined as:
+[134] Where:
+[135] ( m ) is the number of training examples.
+[136] (  ) is the predicted value for the i-th example.
+[137] (  ) is the true value for the i-th example.
+[138] When the cost is relatively small, closer to zero, it means the model fits the data better compared to other choices for w and b.
+[139] The factor of    is included for mathematical convenience, as it simplifies the derivatives in optimization algorithms.
+[140] 5. Interpretation of the Cost Function:
+[141] When ( J(w, b) ) is large: The predictions are from the true values, meaning the model is performing poorly.
+[142] When ( J(w, b) ) is small: The predictions are close to the actual values, indicating a good fit.
+[143] 6. The Goal of Linear Regression:
+[144] The objective is to find the values of ( w ) and ( b ) that minimize the cost function ( J(w, b) ). By minimizing the cost, we ensure that the model's predictions are as close as possible to the actual data points, resulting in the best-fitting line.
+[145] Understanding the Cost Function in Linear Regression P40
+[146] In this section, we explore the cost function in linear regression and how it helps in finding the best parameters for the model.
+[147] The goal is to choose values for ( w ) and ( b ) that allow the line to fit the training data well. To measure this fit, we use a cost function denoted by (  ), which calculates the difference between the model's predictions (  ) (or (  )) and the actual true values ( y ).
+[148] Simplifying the Model
+[149] To make it easier to understand, let's simplify the model by setting ( b = 0 ). Thus, the function becomes:
+[150] Now, there's only one parameter to adjust, ( w ), and the cost function ( J(w) ) reflects how well a particular value of ( w ) fits the training data.
+[151] Visualizing the Cost Function
+[152] To build intuition, consider how different values of ( w ) affect both the model and the cost function. Let's explore three examples:
+[153] Training Set: Suppose we have three data points: ( (1, 1) ), ( (2, 2) ), and ( (3, 3) ).
+[154] Choosing ( w = 1 ):
+[155] The function ( ) becomes a line with a slope of 1, perfectly passing through all the points.
+[156] The predicted values match the actual values, so the cost function ( J(1) = 0 ) (no error).
+[157] Choosing ( w = 0.5 ):
+[158] The function  now has a slope of 0.5, resulting in some error between the predicted and actual values.
+[159] The squared errors for each point are calculated and summed, giving a cost ( ).
+[160] Choosing ( w = 0 ):
+[161] The function becomes a flat line, (  ), leading to larger prediction errors.
+[162] The cost   , which is much higher than when ( w = 1 ).
+[163] Plotting the Cost Function
+[164] For each value of ( w ), the corresponding cost ( J(w) ) is computed. If we plot these points, the resulting cost function typically forms a U-shaped curve. The goal of linear regression is to find the value of ( w ) that minimizes ( J(w) ), providing the best fit for the data.
+[165] Minimizing the Cost Function

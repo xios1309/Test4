@@ -1,0 +1,67 @@
+204. [203] The choice of the learning rate, α, significantly impacts the efficiency of gradient descent. A poorly chosen learning rate can either make the algorithm inefficient or cause it to fail altogether. Let's explore what happens when the learning rate is either too small or too large and discuss how gradient descent behaves near a local minimum.
+205. [204] When the Learning Rate is Too Small
+206. [205] Consider a scenario where the learning rate is extremely small, such as α = 0.0000001. In this case, the updates to the parameter w will be tiny. Here's the outcome:
+207. [206] Slow convergence: Each step moves very slightly, requiring many iterations to approach the minimum of the cost function J(w). While the algorithm still reduces the cost, the progress is painstakingly slow.
+208. [207] When the Learning Rate is Too Large
+209. [208] On the other hand, if the learning rate is too large, the updates can overshoot the minimum:
+210. [209] Overshooting the minimum: In this case, each step might jump past the minimum, moving from one side of the graph to the other, potentially worsening the cost.
+211. [210] Divergence: Repeated overshooting can cause the algorithm to diverge, with the parameter w getting further from the minimum instead of closer.
+212. [211] Gradient Descent at a Local Minimum
+213. [212] When w reaches a local minimum, the gradient (the slope of the cost function) becomes zero. This results in no further updates:
+214. [213] No change at the minimum: When the gradient is zero, the update rule becomes w = w – α.0, leaving w unchanged. This is the desired behavior, as w is already at a minimum, and further updates are unnecessary.
+215. [214] Automatically Smaller Steps Near the Minimum
+216. [215] As gradient descent approaches a local minimum, the derivative decreases, leading to smaller updates even with a fixed learning rate. This gradual reduction in step size helps the algorithm converge efficiently:
+217. [216] Smaller steps near the minimum: Even with a constant learning rate, the closer you get to the minimum, the smaller the steps become, due to the decreasing derivative.
+218. [217] Derivatives for Gradient Descent
+219. [218] To implement gradient descent for linear regression, we need to compute the derivatives of the cost function with respect to w and b:
+220. [219] Derivative with respect to w:
+221. [220] \frac{∂J\left(w,b\right)}{∂w}=\frac{1}{m}\sum_{i=1}^{m} {\left(f_{w,b}\left(x^{\left(i\right)}\right)-y^{\left(i\right)}\right)}⋅x^{\left(i\right)}
+222. [221] Derivative with respect to b:
+223. [222] \frac{∂J\left(w,b\right)}{∂b}=\frac{1}{m}\sum_{i=1}^{m} {\left(f_{w,b}\left(x^{\left(i\right)}\right)-y^{\left(i\right)}\right)}
+224. [223] Global Minimum in Linear Regression
+225. [224] One advantage of using the squared error cost function is that it is convex. Convex functions have only a single global minimum, so no matter where we start with w and b, gradient descent will always converge to this global minimum (as long as the learning rate is chosen properly).
+226. [225] Batch Gradient Descent:
+227. [226] This version of gradient descent is called batch gradient descent because it uses the entire dataset to compute the cost and update the parameters in each step.
+228. [227] While it may seem counterintuitive, this method ensures accurate updates as it considers all data points.
+229. [228] There are other types of gradient descent, such as stochastic gradient descent, which updates parameters based on small subsets of data at each step, offering a faster but noisier alternative.
+230. [229] Lab: math lib - plt.subplots - np.arange - plt.subplots - plt_contour_wgrad - plt_divergence
+231. [230] Week 2: Regression with multiple input variables
+232. [231] C1_W2.pdf
+233. [232] Linear Regression with Multiple Variables
+234. [233] In this section, we delve into a more advanced version of linear regression, which allows for the use of multiple features to enhance prediction accuracy.
+235. [234] Instead of relying on a single feature, such as house size, we can include additional attributes like the number of bedrooms, floors, and the house's age. This provides a richer dataset, making the model's predictions more robust.
+236. [235] Notation Overview:
+237. [236] Features:
+238. [237] We denote features using (X_{1},X_{2},X_{3},…,X_{n}), where (n) is the total number of features. For instance:
+239. [238] (X_{1}): Size of the house.
+240. [239] (X_{2}): Number of bedrooms.
+241. [240] (X_{3}): Number of floors.
+242. [241] (X_{4}): Age of the house.
+243. [242] Training Examples:
+244. [243] Each training example (X^{\left(i\right)}) consists of a vector of features. For example, (X^{\left(2\right)} = [1416, 3, 2, 40]) might represent a house with 1416 square feet, 3 bedrooms, 2 floors, and 40 years of age.
+245. [244] Model Representation:
+246. [245] The model with multiple features is expressed as:
+247. [246] f_{W,b}\left(X\right)=W_{1}X_{1}+W_{2}X_{2}+W_{3}X_{3}+…+W_{n}X_{n}+b
+248. [247] Here, (W_{1},W_{2},W_{3},…,W_{n}) are the weights assigned to each feature, and (b) is the bias term.
+249. [248] Interpretation of Parameters:
+250. [249] (W_{1}=0.1): For every additional square foot, the house price increases by $100.
+251. [250] (W_{2}=4): Each additional bedroom increases the price by $4,000.
+252. [251] (W_{3}=10): Each additional floor adds $10,000 to the price.
+253. [252] (W_{4}=-2): Every year of the house's age decreases its price by $2,000.
+254. [253] (b = 80): The base price of a house (with zero size, bedrooms, floors, and age) is $80,000.
+255. [254] Vectorized Form:
+256. [255] To simplify the notation, we use vectors to represent the features and weights:
+257. [256] (W=\left[W_{1},W_{2},W_{3},…,W_{n}\right])
+258. [257] \left(X=\left[X_{1},X_{2},X_{3},…,X_{n}\right]\right)
+259. [258] The model can now be rewritten using the dot product: f_{W,b}\left(X\right)=W⋅X+b
+260. [259] The dot product computes the sum of the products of corresponding components from (W) and (X):
+261. [260] W_{1}X_{1} +W_{2}X_{2} + … +W_{n}X_{n}
+262. [261] Multiple Linear Regression:
+263. [262] This method of using multiple features is called Multiple Linear Regression, distinguishing it from Univariate Linear Regression, which uses only one feature. Despite the similarity in terminology, it's important to note that Multivariate Regression refers to a different concept altogether.
+264. [263] Vectorization
+265. [264] Vectorization is a powerful technique that significantly improves the efficiency and performance of machine learning algorithms by optimizing both the code structure and computation speed. This concept leverages modern numerical libraries and hardware, such as GPUs (Graphics Processing Units), to perform large-scale computations efficiently.
+266. [265] What is Vectorization?
+267. [266] Vectorization allows operations that involve multiple computations (e.g., adding or multiplying multiple numbers) to be executed in a single step. When you write vectorized code, it is both shorter and optimized to run faster, as it can take advantage of parallel processing capabilities available in CPUs and GPUs.
+268. [267] Example of Non-Vectorized Code
+269. [268] Consider a simple model with parameters W and b, where W is a vector of weights, and x is a vector of features. Suppose you have three features, making n=3.
+270. [269] In code, this could be done using a for-loop:

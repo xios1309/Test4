@@ -1,0 +1,48 @@
+Output from command in shell default:
+=== P2.S0 ===
+Regression Analysis
+=== P9.S0 ===
+Module 1: Introduction to complex data relationships
+=== P10.S0 ===
+Regression analysis is about estimating relationships between a single dependent variable and one or more independent variables.
+=== P11.S0 ===
+Regression models are based on a statistical foundation. Models used in the data career space are a family of techniques that rely on existing information or data points to inform what we might think other data points will look like. The goal is always to tell a story about the relationships between the variables in the data. The story will help stakeholders adjust their business strategy and decisions. Modeling follows an iterative process.
+=== P12.S0 ===
+PACE in regression analysis
+=== P13.S0 ===
+Let's take some time to preview how PACE works in the context of regression analysis.
+=== P14.S0 ===
+Plan 
+=== P15.S0 ===
+In regression modeling, the plan stage is about understanding your data in the problem context. Knowledge you bring, whether from industry or others, can be instrumental in the plan stage. By considering what data you have access to, how the data was collected, and what the business needs are, you'll be able to strategically analyze, construct, and execute the rest of your work. The plan stage will guide the other three stages of PACE. 
+=== P16.S0 ===
+Analyze 
+=== P17.S0 ===
+In this stage, you examine your data more closely so you can choose a model or a couple of models you think might be appropriate. When working with regression analysis, this is where you use Python to perform EDA and check the model assumptions as needed. 
+=== P18.S0 ===
+Model assumptions are statements about the data that must be true to justify the use of particular data techniques. As a data professional, you will use statistics to check whether model assumptions are met. A good understanding of statistics gives data professionals the power to construct meaningful models. 
+=== P19.S0 ===
+Construct 
+=== P20.S0 ===
+For regression analysis, this is where you actually build the model in Python or your coding language of choice. This step involves selecting variables, transforming the data as needed, and writing code. Even though you checked model assumptions before you built the model, many model assumptions need to be rechecked after the model is built. You'll do that in the construct phase as needed. The last part of construct phase is evaluating the model results. At this point, you are answering the questions, how good is my model? You'll choose metrics, compare models, and get preliminary results. Then based on your evaluation, you can use EDA to refine your model accordingly.
+=== P21.S0 ===
+Execute 
+=== P22.S0 ===
+Of course, as a data professional, you must first and foremost be an honest storyteller. Studying the results produced by the regression will uncover relationships within your data and help you discover insights to tell the full story. This leads to the last part of PACE, execute. You'll interpret everything you learned from analyzing and constructing to share the story. You'll prepare formal results and visualizations and share them with stakeholders. To do this, you'll convert model statistics into statements describing the relationship between the variables in the data. These descriptions must consider the context and initial questions from the plan phase.  
+=== P27.S0 ===
+Introduction to linear regression
+=== P28.S0 ===
+For example, as a version of computer software gets older, online searches for that software version may decrease. As a social media personality gains followers, their book sales increase. 
+=== P29.S0 ===
+These relationships can be modeled using a linear regression. The linear in linear regression indicates the relationship we can visualize on a graph, a line. A line is a collection of an infinite number of points extending in two opposite directions. In a graph, the individual points show up as a line, and we only see a portion of the line. 
+=== P30.S0 ===
+Linear regression is a technique that estimates the linear relationship between a continuous dependent variable y and one or more independent variables x. For example we could model the relationship between the prices of a product and the number of sales. Our y variable would be the number of sales and our x variable would be the prices.
+=== P31.S0 ===
+Linear regression allows us, as data analytics professionals to estimate continuous dependent variables.
+=== P32.S0 ===
+The dependent variable is the variable a given model estimates, also called a response or outcome variable and is commonly represented with the letter y.
+=== P33.S0 ===
+Independent variables are also referred to as explanatory variables or predictor variables.
+=== P34.S0 ===
+We assume that the dependent variable tends to vary based on the values of independent variables, typically represented by an x.
+=== P35.S0 ===

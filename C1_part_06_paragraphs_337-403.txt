@@ -1,0 +1,67 @@
+338. [337] Take each feature and divide it by its maximum value.
+339. [338] Example:
+340. [339] If  300≤x_{1}≤2000, divide each value of x_{1} by 2000. This scales x_{1} between 0.15 and 1. Similarly, for 0≤x_{2}≤ 5, divide by its maximum 5 , scaling it between 0 and 1.
+341. [340] After scaling, the features are more comparable in range, leading to faster gradient descent.
+342. [341] Mean Normalization
+343. [342] Subtract the mean value of the feature and then divide by the range (max - min).
+344. [343] Formula:
+345. [344] x_{1}=\frac{x_{1}-μ_{1}}{max_{1}-min_{1}}
+346. [345] where μ_{1} is the mean of x_{1}, and max and min are its maximum and minimum values.
+347. [346] Example: If x_{1} ranges from 300 to 2000 with a mean of 600, subtract 600 from each value of x_{1}, then divide by (2000 - 300). This centers the values around 0, ranging between approximately -0.18 and 0.82.
+348. [347] Z-Score Normalization
+349. [348] Standardizes the feature by subtracting the mean and dividing by the standard deviation.
+350. [349] Formula:
+351. [350] x_{1}=\frac{x_{1}-μ_{1}}{σ_{1}}
+352. [351] where σ_{1} is the standard deviation of x_{1}.
+353. [352] Example: If x_{1} has a mean of 600 and standard deviation of 450, the Z-score normalized x_{1} will range between -0.67 and 3.1.
+354. [353] This technique is useful when the features follow a normal distribution, but it is not a strict requirement for machine learning.
+355. [354] Practical Considerations
+356. [355] Aim to scale features to a range roughly between -1 and +1. However, small deviations like -3 to 3, or -0.3 to 0.3, are acceptable.
+357. [356] If a feature’s range is very large (e.g., from -100 to +100 / from 98 to 105) or very small (e.g., -0.001 to 0.001), feature scaling becomes necessary to ensure the algorithm does not behave erratically.
+358. [357] While some features with ranges between 0 and 3 or -2 and 0.5 may not require scaling, it's generally a good idea to perform feature scaling as it can rarely do harm and often speeds up convergence in gradient descent.
+359. [358] Checking Gradient Descent for Convergence
+360. [359] One of the best ways to track whether gradient descent is converging is to plot the cost function J\left(w,b\right) over the iterations of the algorithm. This plot, known as a learning curve, has the following characteristics:
+361. [360] Horizontal axis: Number of iterations of gradient descent.
+362. [361] Vertical axis: Cost function value J\left(w,b\right).
+363. [362] Each point on the curve represents the cost function after a specific number of updates to the parameters w and b. Ideally, the cost should decrease with each iteration of gradient descent.
+364. [363] What to Look for in a Learning Curve:
+365. [364] Continuous Decrease in Cost:
+366. [365] If gradient descent is working correctly, the value of the cost function should decrease after every iteration.
+367. [366] If you observe an increase in the cost function at any iteration, it usually indicates that the learning rate α is too large or there is a bug in the implementation.
+368. [367] Convergence Behavior:
+369. [368] As the algorithm progresses, the curve will start to flatten, indicating that the cost function is no longer decreasing significantly.
+370. [369] This is a sign that gradient descent has converged and that the current values of w and b are close to the optimal solution.
+371. [370] For example, after 300 iterations, you may notice that the cost value changes very little, meaning the algorithm is converging.
+372. [371] Automatic Convergence Test:
+373. [372] Instead of manually inspecting the learning curve, you can also use an automatic convergence test:
+374. [373] Define a small threshold value ϵ (e.g., 0.001 or 10^{-3}).
+375. [374] If the decrease in the cost function between iterations is smaller than ϵ, gradient descent has likely converged.
+376. [375] However, choosing the right ϵ can be tricky, and it's often easier to rely on visually inspecting the learning curve to ensure smooth convergence.
+377. [376] Note: The number of iterations needed for gradient descent to converge varies widely depending on the problem. Some applications may converge in 30 iterations, while others may require 1,000 or even 100,000 iterations
+378. [377] Choosing Learning Rate
+379. [378] Impact of Learning Rate on Convergence
+380. [379] Too Small α: Gradient descent will converge, but it will do so very slowly, requiring many iterations to reach the minimum.
+381. [380] Too Large α: The algorithm may overshoot the global minimum, causing the cost function to increase after some iterations, which can result in divergence.
+382. [381] Signs of a Poor Learning Rate
+383. [382] If the cost function increases after an iteration or oscillates up and down, it could be a sign of:
+384. [383] A learning rate that is too large.
+385. [384] A potential bug in the implementation (e.g., the wrong update rule for w).
+386. [385] For example, when the cost function rises with each iteration, double-check your code to ensure that you're using the correct update rule for the parameters:  w_{1}≝w_{1}-α·\frac{∂}{∂w_{1}}J\left(w_{1}\right)
+387. [386] The negative sign ensures you're moving in the direction that reduces the cost function.
+388. [387] Debugging with Small α
+389. [388] A good debugging strategy is to set the learning rate to a very small value (e.g., 0.001). If the cost function does not decrease consistently with a small α, it's often a sign that there's a bug in the code.
+390. [389] While this small value helps debug, it is not recommended for efficient training, as it may slow down the convergence significantly.
+391. [390] Choosing the Optimal Learning Rate
+392. [391] Try several values for α and observe how quickly and consistently the cost function decreases. A good approach is to start small and gradually increase:
+393. [392] Start with α=0.001.
+394. [393] Try increasing by factors of three (e.g., 0.001, 0.003, 0.01, etc.).
+395. [394] Find the largest α that results in consistent decreases in the cost function.
+396. [395] Plot the cost function against the number of iterations for each α. Choose the learning rate that decreases the cost function rapidly and consistently.
+397. [396] C1_W2_Lab03_Feature_Scaling_and_Learning_Rate
+398. [397] Feature Engineering
+399. [398] Choosing the right features is crucial for optimizing the performance of a learning algorithm. For many real-world applications, feature engineering—creating or selecting the most appropriate features—can make the difference between a model that works well and one that doesn’t. Here's a breakdown of how feature engineering can significantly improve your learning algorithm:
+400. [399] The Role of Feature Engineering
+401. [400] Feature engineering involves transforming or combining existing features to create new ones that capture important patterns in the data.
+402. [401] By carefully selecting and engineering features, you can help your model make better predictions.
+403. [402] Example: Predicting House Prices
+404. [403] Imagine you're predicting house prices using two features:

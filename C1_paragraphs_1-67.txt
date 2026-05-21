@@ -1,0 +1,68 @@
+[0] Supervised Machine Learning
+[1] Machine Learning  The field of study that gives computers the ability to learn without being explicitly programmed.Arthur SamuelMachine Learning  The field of study that gives computers the ability to learn without being explicitly programmed.Arthur Samuel 
+[2] Machine Learning  
+[3] The field of study that gives computers the ability to learn without being explicitly programmed.
+[4] Arthur Samuel
+[5] Machine Learning  
+[6] The field of study that gives computers the ability to learn without being explicitly programmed.
+[7] Arthur Samuel
+[8] Contents
+[9] Week 1 - Introduction to Machine Learning3
+[10] Supervised learning: Regression3
+[11] Supervised learning: Classification4
+[12] Unsupervised learning5
+[13] Example 1: Clustering in google news6
+[14] Example 2: Clustering in google news6
+[15] Linear regression model6
+[16] Training a Machine Learning Model7
+[17] Cost Function in Linear Regression8
+[18] Visualizing the Cost Function in Linear Regression11
+[19] Visualizing examples12
+[20] Lab: plt_intuition - plt_stationary - plt_update_onclick - soup_bowl()12
+[21] Introduction to Gradient Descent13
+[22] Gradient Descent Algorithm14
+[23] Gradient descent intuition14
+[24] The Learning Rate15
+[25] Lab: math lib - plt.subplots - np.arange - plt.subplots - plt_contour_wgrad - plt_divergence16
+[26] Week 2: Regression with multiple input variables17
+[27] Linear Regression with Multiple Variables17
+[28] Vectorization18
+[29] C1_W2_Lab01_Python_Numpy_Vectorization20
+[30] Gradient Descent for Multiple Regression20
+[31] C1_W2_Lab02_Multiple_Variable21
+[32] Feature Scaling - Methods for Scaling Features21
+[33] Checking Gradient Descent for Convergence23
+[34] Choosing Learning Rate23
+[35] C1_W2_Lab03_Feature_Scaling_and_Learning_Rate24
+[36] Feature Engineering24
+[37] Polynomial Regression25
+[38] C1_W2_Lab04_FeatEng_PolyReg: explore feature engineering and polynomial regression25
+[39] C1_W2_Lab05_Sklearn_GD: Utilize scikit-learn to implement linear regression using Gradient Descent26
+[40] Programming Assignment Week 2 practice lab Linear regression26
+[41] Week 3: Classification27
+[42] Motivations27
+[43] lab: Classification27
+[44] Logistic Regression28
+[45] lab: Sigmoid function and logistic regression29
+[46] Decision boundary29
+[47] Cost function for logistic regression29
+[48] lab: Logistic loss30
+[49] Simplified Cost Function for Logistic Regression:30
+[50] lab: Cost function for logistic regression31
+[51] Gradient descent for logistic regression31
+[52] lab: Gradient descent for logistic regression32
+[53] lab: Logistic regression with scikit-learn32
+[54] Week 1 - Introduction to Machine Learning
+[55] Machine learning algorithms
+[56] Supervised learning  
+[57] Unsupervised learning
+[58] Recommender systems
+[59] Reinforcement learning.
+[60] Supervised learning: Regression
+[61] Supervised machine learning, refers to algorithms that learn x to y or input to output mappings. The key characteristic of supervised learning is that you give your learning algorithm examples to learn from. That includes the right answers, whereby right answer, I mean, the correct label y for a given input x, and is by seeing correct pairs of input x and desired output label y that the learning algorithm eventually learns to take just the input alone without the output label and gives a reasonably accurate prediction or guess of the output.
+[62] Let's look at some examples.
+[63] In all of these applications, you will first train your model with examples of inputs x and the right answers, that is the labels y. After the model has learned from these input, output, or x and y pairs, they can then take a brand new input x, something it has never seen before, and try to produce the appropriate corresponding output y.
+[64] Say you want to predict housing prices based on the size of the house. You've collected some data and say you plot the data and it looks like this. 
+[65] With this data, let's say a friend wants to know what's the price for their 750 square foot house. How can the learning algorithm help you? One thing a learning algorithm might be able to do is say, for the straight line to the data and reading off the straight line, it looks like your friend's house could be sold for maybe about $150,000. this housing price prediction is the particular type of supervised learning called regression. By regression, I mean we're trying to predict a number from infinitely many possible numbers such as the house prices in our example, which could be 150,000 or 70,000 or 183,000 or any other number in between.
+[66] Supervised learning: Classification
+[67] There's a second major type of supervised learning algorithm called a classification algorithm.

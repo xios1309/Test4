@@ -1,0 +1,150 @@
+=== P578.S0 ===
+Polynomial Regression (الانحدار المتعدد الحدود / Polynomial Regression)
+
+=== P579.S0 ===
+بزاف ديال المشاكل فالواقع كتحتاج نلائموها مع منحنيات غير خطية (non-linear curves). بتمديد الـ multiple linear regression واستعمال הـ feature engineering، نقدرو نقدمو הـ polynomial regression. هاد التقنية كتخلينا نلائمو المنحنيات مع الـ data بدمج قوى أعلى (higher-order powers) ديال الـ features الأصلية.
+
+=== P580.S0 ===
+نعتبرو واحد الـ dataset فين הـ feature x كتمثل المساحة ديال الدار، وراك باغي تتوقع التمن. يلا رسمتي الـ data، تقدر ماتتبعش خط مستقيم، إذن باش تستعمل linear model مغاديش يخدم مزيان.
+
+=== P582.S0 ===
+باش تـ fit الـ data مزيان، تقدر تدخل polynomial features، بحال x^{2} (المساحة مربعة)، باش تسمح للـ model يتلائم مع المنحنيات.
+
+=== P583.S0 ===
+Quadratic and Cubic Models (النماذج التربيعية والمكعبة)
+
+=== P584.S0 ===
+الـ quadratic model (النموذج التربيعي) كيتضمن x^{2}، لي كيقدر يقبط المنحنيات فالـ data: f\left(x\right)=w_{1}x+w_{2}x^{2}+b
+
+=== P585.S0 ===
+ولكن، الـ quadratic function فالتالي كتقوس وكتهبط لتحت، وهادشي يقدر مايكونش واقعي (مثلا، أثمنة الديور ماخاصهاش تنقص فاش كتزاد المساحة).
+
+=== P586.S0 ===
+باش نعالجو هاد المشكل، تقدر تجرب cubic model (نموذج مكعب): f\left(x\right)=w_{1}x+w_{2}x^{2}+w_{3}x^{3}+b
+
+=== P587.S0 ===
+الـ cubic model كيقدر يقبط علاقات معقدة كتر، فين التمن كيتزاد فاش كتزاد المساحة، بلا ما يقوس لتحت.
+
+=== P588.S0 ===
+تقدر حتى تدخل تحويلات أخرى، بحال الجذر المربع (square root) ديال x. f\left(x\right)=w_{1}x+w_{2}\sqrt{x}+b دالة الجذر المربع مميلولاش بزااف بحال x ومكتقوسش لتحت، وهادشي كيخليها تحويلة مفيدة أخرى على حساب المشكلة لي عندك.
+
+=== P589.S0 ===
+بصفة عامة، הـ polynomial regression كيتضمن إدخال terms من درجات أعلى (higher-order terms) (مثلا x^{2}، x^{3}، إلخ) كـ features جديدة. هاد الـ features كيعاونو الـ model يقبط أنماط (patterns) معقدة كتر فالـ data.
+
+=== P591.S0 ===
+Importance of Feature Scaling (أهمية الـ Feature Scaling)
+
+=== P592.S0 ===
+ملي كنستعملو הـ polynomial regression، הـ feature scaling كيولي ضروري بزااف.
+
+=== P593.S0 ===
+مثلا، يلا كانت الـ feature x (المساحة) كتتراوح بين 1 و 1,000، إذن x^{2} غادي تتراوح بين 1 و 1,000,000، و x^{3} غادي تتراوح بين 1 و مليار.
+
+=== P594.S0 ===
+هاد الاختلاف الكبير فالـ scales (المقاييس) كيقدر يأدي لأداء خايب فالـ gradient descent. خاصك تطبق feature scaling باش تضمن بلي ڭاع الـ features عندهم مجالات (ranges) متقاربة.
+
+=== P596.S0 ===
+C1_W2_Lab04_FeatEng_PolyReg: استكشف هندسة الميزات (feature engineering) والانحدار المتعدد الحدود (polynomial regression)
+
+=== P600.S0 ===
+فالـ machine learning التطبيقي، أدوات بحال Scikit-learn كتعطي دوال (functions) ساهلة للاستعمال باش تطبق הـ polynomial regression. فأسطر قليلة ديال الكود، تقدر تكريي وتدرب polynomial models باستعمال هاد المكتبة.
+
+=== P601.S0 ===
+C1_W2_Lab05_Sklearn_GD: استعمل scikit-learn باش تطبق linear regression باستعمال Gradient Descent
+
+=== P602.S0 ===
+Programming Assignment Week 2 practice lab Linear regression
+
+=== P638.S0 ===
+Week 3: Classification (السيمانة 3: التصنيف)
+
+=== P639.S0 ===
+Motivations (دوافع)
+
+=== P640.S0 ===
+فالسيمانة التالتة ديال هاد الكورس، غادي ندوزو من الـ linear regression، لي كيتوقع قيم رقمية (numerical values)، لـ classification problems (مشاكل التصنيف)، فين الـ output variable (لي كنرمزو ليه بـ y) يقدر ياخد قيمة وحدة من مجموعة صغيرة ديال القيم الممكنة، ماشي بحال المجال اللانهائي (infinite range) لي كاين فالـ linear regression. هاد السيمانة كتقدم واحد من أكتر الخوارزميات لي كتستعمل فالتصنيف: الـ logistic regression (الانحدار اللوجستي).
+
+=== P642.S0 ===
+Linear Regression's Limitations in Classification (حدود الـ Linear Regression فالتصنيف)
+
+=== P643.S0 ===
+واخا الـ linear regression خدام مزيان باش يتوقع قيم مستمرة (continuous values)، كيعاني (struggles) فمهام التصنيف. فالتصنيف، كنتوقعو فئات (categories) محددة، بحال واش شي إيميل سبام (spam) ولا لا، ولا واش شي تحويلة ديال الفلوس مزورة (fraudulent). فهاد المهام، الـ linear regression مامناسبش حيت كيتوقع مجال ديال القيم، وهادشي ماكيتوافقش مع النتائج المتقطعة (discrete outcomes) لي كنحتاجوها فمشاكل التصنيف.
+
+=== P645.S0 ===
+Binary Classification (التصنيف الثنائي)
+
+=== P646.S0 ===
+أغلب مشاكل التصنيف هي binary (ثنائية)، كيعني بلي عندها غير جوج ديال النتائج الممكنة، بحال:
+
+=== P647.S0 ===
+سبام ولا ماشي سبام.
+
+=== P648.S0 ===
+تحويلة ديال الفلوس مزورة ولا صحيحة.
+
+=== P649.S0 ===
+ورم خبيث ولا حميد.
+
+=== P650.S0 ===
+فالـ binary classification، غالبا كنعطيو label ديال "0" ولا "1" للنتائج بجوج המمكنة، حيت 0 كتمثل הـ negative class (الفئة السلبية / غياب الحالة) و 1 كتمثل הـ positive class (الفئة الإيجابية / وجود الحالة).
+
+=== P652.S0 ===
+Attempting to Use Linear Regression for Classification (محاولة استعمال Linear Regression فالتصنيف)
+
+=== P653.S0 ===
+نقدرو نحاولو نطبقو الـ linear regression فشي مشكلة ديال classification بإننا نلائمو خط مستقيم مع الـ data ونستعملو شي threshold (عتبة) باش نصنفو النتائج.
+
+=== P654.S0 ===
+مثلا، يلا הـ model خرج قيمة قل من 0.5، كنصنفو النتيجة كـ "0" (ماشي خبيث)، ويلا كانت كبر من 0.5، كنصنفوها كـ "1" (خبيث).
+
+=== P655.S0 ===
+ولكن، הـ linear regression كيقدر يؤدي لنتائج خايبة. مثلا، يلا زدتي غير data point وحدة outlier (شاذة) كتقدر تزعزع الخط ديال الـ regression كامل، وهادشي كيعطينا تصنيفات غالطة. هادشي كيوقع حيت الـ linear regression مامصممش باش يتعامل مع output labels متقطعة وكيقدر يعطي قيم خارج المجال لي بغينا بين 0 و 1، بحال قيم سلبية ولا قيم كبر من 1، لي ماكيتوافقوش مع تصنيفات صحيحة.
+
+=== P657.S0 ===
+Logistic Regression: A Better Solution for Classification (الـ Logistic Regression: حل أحسن للتصنيف)
+
+=== P658.S0 ===
+باش نعالجو هاد المشاكل، كنمشيو للـ logistic regression. عكس الـ linear regression، الـ logistic regression كيخلي הـ output محصور فقيم بين 0 و 1، لي هما مناسبين للـ binary classification. الـ logistic regression كيدير هادشي باستعمال הـ logistic function (ولا sigmoid function) باش يـ model الاحتمال (probability) بلي شي input معين كينتامي لـ positive class (الفئة الإيجابية). هادشي كيعاون نتفاداو المشاكل لي شفنا مع الـ linear regression وكيضمن model قوي كتر فمهام التصنيف.
+
+=== P659.S0 ===
+نقطة لي تقدر تخربق شوية هي الكلمة "regression" فـ logistic regression، لي كتوحي بلي كاين علاقة مع הـ linear regression. ولكن، واخا السمية بحال بحال، الـ logistic regression كيتستعمل فالتصنيف، ماشي باش يتوقع قيم مستمرة.
+
+=== P661.S0 ===
+lab: Classification (مختبر: التصنيف)
+
+=== P665.S0 ===
+Logistic Regression (الانحدار اللوجستي)
+
+=== P666.S0 ===
+الـ Logistic regression هو واحد من أكتر خوارزميات التصنيف لي كتستعمل. كيتستعمل فبزاف ديال التطبيقات، بحال توقع واش شي ورم خبيث ولا حميد، تصنيف إيميلات السپام، وكاع باش يخدم الإعلانات فالأنترنيت. هاد الجزء غادي يبني على الدروس لي فاتو باش يشرح كيفاش الـ logistic regression كيختالف على الـ linear regression وعلاش هو مثالي لمشاكل التصنيف.
+
+=== P668.S0 ===
+Binary Classification Problem (مشكلة التصنيف الثنائي)
+
+=== P669.S0 ===
+نرجعو للمثال ديال تصنيف الأورام كخبيثة (positive class، معطية label 1) ولا حميدة (negative class، معطية label 0). فالـ logistic regression، الهدف هو نتوقعو الاحتمال (probability) بلي الـ label y غادي يكون 1 (خبيث) بناءً على features معينة فـ input (مثلا، حجم الورم).
+
+=== P671.S0 ===
+الـ output هو احتمال بين 0 و 1، لي كيقدر يتستعمل من بعد باش ناخدو قرار ديال التصنيف.
+
+=== P672.S0 ===
+فهاد الحالة، المحور الأفقي كيمثل حجم الورم، والمحور العمودي كياخد قيم 0 ولا 1، وهادشي كيمثل الطبيعة الثنائية (binary) ديال التصنيف. فاش الـ linear regression كيحاول يرسم خط مستقيم فهاد الـ data، الـ logistic regression كيرسم منحنى على شكل حرف S — دالة سينية (sigmoid function) — لي كتمثل أحسن الاحتمالات المرتبطة بالتصنيف.
+
+=== P674.S0 ===
+The Sigmoid Function (الدالة السينية / Sigmoid Function)
+
+=== P675.S0 ===
+فالقلب ديال الـ logistic regression كاينة الـ sigmoid function (لي كتسمى حتى logistic function). الـ sigmoid function كتاخد أي input (من ما لا نهاية السلبية تال ما لا نهاية الإيجابية) وكتعطي قيمة بين 0 و 1، وهادشي كيخليها مثالية للـ binary classification. الدالة كتعرف بـ:
+
+=== P678.S0 ===
+فين z يقدر ياخد أي قيمة حقيقية. ملي ( z ) كيكون رقم موجب كبير، ( g(z) ) كيقرب لـ 1، وملي ( z ) كيكون رقم سالب كبير، ( g(z) ) كيقرب لـ 0. الدالة كتعطي 0.5 ملي ( z = 0 )، وهادشي كيخلق المنحنى الكلاسيكي لي على شكل حرف S.
+
+=== P680.S0 ===
+Building the Logistic Regression Model (بناء نموذج الـ Logistic Regression)
+
+=== P681.S0 ===
+الـ model ديال الـ logistic regression كيبنى فجوج خطوات:
+
+=== P682.S0 ===
+Linear combination of input features (تركيبة خطية ديال ميزات الإدخال): أولا، حسب z = w ⋅x + b، فين ( w ) كتمثل الـ parameters ديال الـ model (الـ weights)، ( x ) كتمثل الـ input features، و ( b ) هو الـ bias.
+

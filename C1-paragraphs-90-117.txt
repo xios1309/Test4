@@ -1,0 +1,30 @@
+[89] the difference between classification and regression, in classification, there are only a small number of possible outputs. If your model is recognizing cats versus dogs, that's two possible outputs. Or maybe you're trying to recognize any of 10 possible medical conditions in a patient, so there's a discrete, finite set of possible outputs. We call it classification problem, whereas in regression, there are infinitely many possible numbers that the model could output. 
+[90] P32
+[91] The dataset that you just saw and that is used to train the model is called a training set. Note that your client's house is not in this dataset because it's not yet sold, so no one knows what the price is. To predict the price of your client's house, you first train your model to learn from the training set and that model can then predict your client's houses price. In Machine Learning, the standard notation to denote the input here is lowercase x, and we call this the input variable, is also called a feature or an input feature. For example, for the first house in your training set, x is the size of the house, so x equals 2,104. The standard notation to denote the output variable which you're trying to predict, which is also sometimes called the target variable, is lowercase y. Here, y is the price of the house, and for the first training example, this is equal to 400, so y equals 400. The dataset has one row for each house and in this training set, there are 47 rows with each row representing a different training example. We're going to use lowercase m to refer it to the total number of training examples, and so here m is equal to 47. To indicate the single training example, we're going to use the notation (x, y). For the first training example, (x, y), this pair of numbers is (2104, 400). Now we have a lot of different training examples. 
+[92] I'm going to use the notation ( x( i ), y( i ) ) tells us that this is the ith training example, such as the first, second, or third up to the 47th training example. I here, refers to a specific row in the table. 
+[93] Note: this superscript i in parentheses is not exponentiation this is not x squared i. This i, is just an index into the training set and refers to row i in the table.
+[94] Training a Machine Learning Model
+[95] To train a machine learning model, you begin by feeding it a training set, which consists of input features and output targets. The goal of a supervised learning algorithm is to produce a function, denoted as f. This function, historically called a hypothesis, is used to predict outcomes based on new inputs.
+[96] P34
+[97] Function and Prediction
+[98] - The function f takes a new input x and generates an estimate or prediction, denoted as ŷ  (y-hat). The prediction ŷ  is the estimated value of the target variable y.
+[99] - x represents the input feature, and the output of the model, ŷ  is the prediction.
+[100] - The actual true value in the training set is referred to as y, while ŷ is an estimate, which might not match the true value.
+[101] Example: Predicting House Prices
+[102] In practical terms, for tasks like predicting house prices, the true price of a house isn't known until it's sold. The model f, given input data such as the size of the house, predicts the price, which is an estimation of the true value.
+[103] Representing the Function
+[104] A key aspect of designing a learning algorithm is determining how to represent the function f. For simplicity, we can start by assuming f is a straight line, represented as:
+[105]   - w  and b are parameters that determine the prediction ŷ based on the input feature  x .
+[106]   - w  represents the weight (slope), and  b is the bias (intercept).
+[107] Visualizing Linear Regression
+[108] If we plot the training data on a graph, with x (input feature) on the horizontal axis and y (output target) on the vertical axis, the algorithm generates the best-fit line. This straight line is a linear function:
+[109] - 
+[110] - This function makes predictions for y based on x using a linear relationship.
+[111] Why Use a Linear Function?
+[112] A linear function (straight line) is simple and easy to work with. Though sometimes you may need to fit more complex, non-linear functions, starting with a linear model helps lay the foundation for understanding more advanced models.
+[113] This model is called linear regression. Specifically, this is univariate linear regression, meaning there's only one input variable (feature x). In this case, x represents the size of a house. In future cases, you might predict based on multiple features, such as the number of bedrooms, etc.
+[114] Cost Function in Linear Regression
+[115] In order to implement linear regression, the first key step is to define a cost function. This function measures how well the model is performing and helps guide us to improve it. Let's break this down step by step.
+[116] 1. Model Setup:
+
+
